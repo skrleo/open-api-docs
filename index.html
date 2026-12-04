@@ -1,0 +1,3876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiz Open Platform · External API Reference · v1.0</title>
+<style>
+:root{--ink:#1a2233;--sub:#5b6478;--line:#e4e8f0;--bg:#ffffff;--side:#f7f9fc;
+--accent:#2b5fd9;--code-bg:#f2f4f8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+.langblk{display:none;min-height:100vh}
+.layout{display:flex;min-height:100vh}
+body.lang-zh #blk-zh{display:block}body.lang-en #blk-en{display:block}body.lang-pt #blk-pt{display:block}
+aside{width:280px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:28px 0 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside .brand{padding:0 24px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+aside .brand b{font-size:16px;display:block}
+aside .brand span{font-size:12px;color:var(--sub)}
+aside nav ul{list-style:none;margin:0;padding:0}
+aside nav li{margin:2px 0}
+aside nav a{display:block;padding:5px 24px 5px 32px;color:var(--sub);text-decoration:none;font-size:13px;border-left:3px solid transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside nav a:hover{color:var(--ink);background:#eef2f8}
+aside nav li.sub a{padding-left:48px;font-size:12.5px}
+main{flex:1;min-width:0;padding:48px 56px 96px;max-width:980px;margin:0 auto}
+h1{font-size:28px;line-height:1.3;margin:0 0 8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+h2{font-size:22px;margin:52px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-size:17.5px;margin:36px 0 12px}
+h4{font-size:15.5px;margin:26px 0 10px}
+p{margin:12px 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--side);font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#fbfcfe}
+code{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;font-size:12.8px;background:var(--code-bg);padding:2px 6px;border-radius:4px;word-break:break-all}
+pre{background:#1e2433;color:#dbe4f5;border-radius:8px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:12.5px;word-break:normal}
+blockquote{margin:16px 0;padding:10px 18px;border-left:4px solid var(--accent);background:var(--side);border-radius:0 6px 6px 0;color:var(--sub)}
+blockquote p{margin:4px 0}
+hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+ul,ol{padding-left:26px}
+li{margin:4px 0}
+#langswitch{position:fixed;top:14px;right:18px;z-index:99;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 2px 10px rgba(20,30,60,.12);overflow:hidden}
+#langswitch button{border:none;background:none;padding:7px 15px;font:600 12.5px/1 inherit;color:var(--sub);cursor:pointer}
+#langswitch button+button{border-left:1px solid var(--line)}
+#langswitch button.on{background:var(--accent);color:#fff}
+@media print{#langswitch,aside{display:none}main{padding:0;max-width:none}body{font-size:12px}pre{white-space:pre-wrap}.langblk{display:none!important}body.lang-en #blk-en{display:block!important}}
+@media (max-width:900px){aside{display:none}main{padding:24px 18px 64px}#langswitch{top:8px;right:10px}}
+</style>
+</head>
+<body class="lang-en">
+<div id="langswitch">
+<button data-l="zh">中文</button><button data-l="en">EN</button><button data-l="pt">PT</button>
+</div>
+<div class="langblk" id="blk-zh" lang="zh">
+<div class="layout">
+<aside>
+  <div class="brand"><b>Phiz Open Platform</b><span>API Reference · v1.0 · 2026-12-04</span></div>
+  <nav><ul><li class="top"><a href="#zh-目录">目录</a></li><li class="top"><a href="#zh-1-基础信息">1. 基础信息</a></li><li class="sub"><a href="#zh-11-环境地址">1.1 环境地址</a></li><li class="sub"><a href="#zh-12-通用约定">1.2 通用约定</a></li><li class="sub"><a href="#zh-13-接入前提">1.3 接入前提</a></li><li class="top"><a href="#zh-2-对接流程总览">2. 对接流程总览</a></li><li class="sub"><a href="#zh-分步说明">分步说明</a></li><li class="top"><a href="#zh-3-鉴权获取与刷新令牌">3. 鉴权:获取与刷新令牌</a></li><li class="sub"><a href="#zh-31-获取访问令牌">3.1 获取访问令牌</a></li><li class="sub"><a href="#zh-32-scope-列表">3.2 scope 列表</a></li><li class="sub"><a href="#zh-33-刷新令牌">3.3 刷新令牌</a></li><li class="sub"><a href="#zh-34-业务请求公共头">3.4 业务请求公共头</a></li><li class="sub"><a href="#zh-35-令牌管理建议">3.5 令牌管理建议</a></li><li class="top"><a href="#zh-4-统一响应信封">4. 统一响应信封</a></li><li class="top"><a href="#zh-5-媒体接口">5. 媒体接口</a></li><li class="sub"><a href="#zh-51-文件类型与大小限制">5.1 文件类型与大小限制</a></li><li class="sub"><a href="#zh-52-单步上传">5.2 单步上传</a></li><li class="sub"><a href="#zh-53-分片上传">5.3 分片上传</a></li><li class="sub"><a href="#zh-54-media_id-与去重">5.4 media_id 与去重</a></li><li class="sub"><a href="#zh-55-获取媒体">5.5 获取媒体</a></li><li class="top"><a href="#zh-6-消息发送">6. 消息发送</a></li><li class="sub"><a href="#zh-61-公共字段">6.1 公共字段</a></li><li class="sub"><a href="#zh-62-文本消息">6.2 文本消息</a></li><li class="sub"><a href="#zh-63-图片消息">6.3 图片消息</a></li><li class="sub"><a href="#zh-64-音频和文档消息">6.4 音频和文档消息</a></li><li class="sub"><a href="#zh-65-模板消息">6.5 模板消息</a></li><li class="sub"><a href="#zh-66-成功响应">6.6 成功响应</a></li><li class="top"><a href="#zh-7-发送状态查询">7. 发送状态查询</a></li><li class="top"><a href="#zh-8-消息模板">8. 消息模板</a></li><li class="sub"><a href="#zh-81-模板列表">8.1 模板列表</a></li><li class="sub"><a href="#zh-82-模板详情">8.2 模板详情</a></li><li class="sub"><a href="#zh-83-模板布局与消息类型">8.3 模板布局与消息类型</a></li><li class="sub"><a href="#zh-84-图文模板">8.4 图文模板</a></li><li class="sub"><a href="#zh-85-带按钮回复的模板">8.5 带按钮回复的模板</a></li><li class="sub"><a href="#zh-86-list-选择回复">8.6 List 选择回复</a></li><li class="sub"><a href="#zh-87-带文件回复的账单模板">8.7 带文件回复的账单模板</a></li><li class="top"><a href="#zh-9-webhook-事件回调">9. Webhook 事件回调</a></li><li class="sub"><a href="#zh-91-回调验证与签名">9.1 回调验证与签名</a></li><li class="sub"><a href="#zh-92-用户消息公共结构">9.2 用户消息公共结构</a></li><li class="sub"><a href="#zh-93-按消息类型读取-messages">9.3 按消息类型读取 messages</a></li><li class="sub"><a href="#zh-94-按钮和列表选择事件">9.4 按钮和列表选择事件</a></li><li class="sub"><a href="#zh-95-下行状态事件">9.5 下行状态事件</a></li><li class="sub"><a href="#zh-96-webhook-处理与重试">9.6 Webhook 处理与重试</a></li><li class="top"><a href="#zh-10-错误码">10. 错误码</a></li><li class="top"><a href="#zh-11-联调检查单">11. 联调检查单</a></li><li class="top"><a href="#zh-安全约定">安全约定</a></li></ul></nav>
+</aside>
+<main>
+<h1 id="phiz-开放平台对外-api-接口文档">Phiz 开放平台对外 API 接口文档</h1>
+<p>面向对接 Phiz 商业号消息的商户和开发者，涵盖鉴权、媒体、消息发送、模板和 Webhook。</p>
+<blockquote>
+<p><strong>版本</strong>:v1.0 · <strong>更新日期</strong>:2026-12-04</p>
+</blockquote>
+<h2 id="zh-目录">目录</h2>
+<ul>
+<li><a href="#zh-1-基础信息">1. 基础信息</a></li>
+<li><a href="#zh-2-对接流程总览">2. 对接流程总览</a></li>
+<li><a href="#zh-3-鉴权获取与刷新令牌">3. 鉴权:获取与刷新令牌</a></li>
+<li><a href="#zh-4-统一响应信封">4. 统一响应信封</a></li>
+<li><a href="#zh-5-媒体接口">5. 媒体接口</a></li>
+<li><a href="#zh-6-消息发送">6. 消息发送</a></li>
+<li><a href="#zh-7-发送状态查询">7. 发送状态查询</a></li>
+<li><a href="#zh-8-消息模板">8. 消息模板</a></li>
+<li><a href="#zh-83-模板布局与消息类型">8.3 模板布局与消息类型</a></li>
+<li><a href="#zh-84-图文模板">8.4 图文模板</a></li>
+<li><a href="#zh-85-带按钮回复的模板">8.5 带按钮回复的模板</a></li>
+<li><a href="#zh-86-list-选择回复">8.6 List 选择回复</a></li>
+<li><a href="#zh-87-带文件回复的账单模板">8.7 带文件回复的账单模板</a></li>
+<li><a href="#zh-9-webhook-事件回调">9. Webhook 事件回调</a></li>
+<li><a href="#zh-93-按消息类型读取-messages">9.3 按消息类型读取 messages</a></li>
+<li><a href="#zh-94-按钮和列表选择事件">9.4 按钮和列表选择事件</a></li>
+<li><a href="#zh-95-下行状态事件">9.5 下行状态事件</a></li>
+<li><a href="#zh-10-错误码">10. 错误码</a></li>
+<li><a href="#zh-11-联调检查单">11. 联调检查单</a></li>
+</ul>
+<h2 id="zh-1-基础信息">1. 基础信息</h2>
+<h3 id="zh-11-环境地址">1.1 环境地址</h3>
+<table>
+<thead>
+<tr>
+<th>环境</th>
+<th>网关地址</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生产</td>
+<td><code>https://open.phizchat.com</code></td>
+<td>正式对接地址</td>
+</tr>
+<tr>
+<td>测试</td>
+<td><code>https://open-test.phiz-internal.com</code></td>
+<td>内网域名,需接入内网/VPN 才可解析</td>
+</tr>
+</tbody>
+</table>
+<p>所有接口路径以 <code>/api</code> 开头,网关剥除该前缀后转发(对接方始终带 <code>/api</code> 调用即可):</p>
+<pre><code class="language-text">https://open.phizchat.com/api/oauth2/token   →  网关 /oauth2/token
+https://open.phizchat.com/api/v1.0/common/media  →  网关 /v1.0/common/media
+</code></pre>
+<h3 id="zh-12-通用约定">1.2 通用约定</h3>
+<ul>
+<li>请求/响应体均为 JSON(媒体上传除外,见第 5 节);</li>
+<li>字段命名:业务字段统一 <code>snake_case</code>(含令牌接口),以各接口示例为准;</li>
+<li>字符编码 UTF-8;</li>
+<li>时间戳:商户 Webhook 的消息和状态 <code>timestamp</code> 使用 Unix 秒字符串。</li>
+</ul>
+<h3 id="zh-13-接入前提">1.3 接入前提</h3>
+<p>对接前需要在平台侧完成:</p>
+<ol>
+<li>注册开放平台应用,获得 <code>AppID</code>(<code>app_</code> 前缀)与 <code>AppSecret</code>(<code>sk_</code> 前缀);</li>
+<li>确认应用已授权的 scope 列表(见 <a href="#zh-32-scope-列表">3.2</a>);</li>
+<li>配置 Webhook 回调地址、验证令牌(verify token)与签名密钥(见第 9 节)。</li>
+</ol>
+<h2 id="zh-2-对接流程总览">2. 对接流程总览</h2>
+<p><strong>最小对接路径</strong>:取 token → 发文本消息 → 接收状态 Webhook。媒体消息、模板消息按需增加。</p>
+<h3 id="zh-分步说明">分步说明</h3>
+<ol>
+<li><strong>取令牌</strong>:用 <code>CLIENT_CREDENTIALS</code> 换取 <code>access_token</code>(有效期 <code>expires_in</code> 秒)。之后所有业务请求带 <code>Authorization: Bearer &lt;token&gt;</code> 与 <code>X-Phiz-App-Id: &lt;app_id&gt;</code> 两个头;</li>
+<li><strong>上传媒体</strong>(发图片/音频/文档消息前):≤16 MiB 走单步直传,&gt;16 MiB 走分片会话,上传完成后使用响应 <code>data.id</code> 作为发送请求中的媒体 ID。</li>
+<li><strong>发送消息</strong>:<code>request_id</code> 为幂等键,重复提交同一键返回原 <code>message_id</code>;响应只代表<strong>平台已受理</strong>,送达结果以 Webhook 状态事件为准;</li>
+<li><strong>接收 Webhook</strong>:平台向商户回调地址投递进线消息(<code>business.message.received</code>)与发送状态(<code>business.message.result</code>),回调需完成 GET 验证与 POST 签名校验。</li>
+</ol>
+<h2 id="zh-3-鉴权获取与刷新令牌">3. 鉴权:获取与刷新令牌</h2>
+<h3 id="zh-31-获取访问令牌">3.1 获取访问令牌</h3>
+<pre><code class="language-http">POST /api/oauth2/token
+Content-Type: application/json
+</code></pre>
+<p>请求体(<code>CLIENT_CREDENTIALS</code>,首次/完全鉴权):</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th style="text-align: right;">必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grant_type</code></td>
+<td>string</td>
+<td style="text-align: right;">是</td>
+<td>固定 <code>CLIENT_CREDENTIALS</code></td>
+</tr>
+<tr>
+<td><code>app_id</code></td>
+<td>string</td>
+<td style="text-align: right;">是</td>
+<td>应用 ID,<code>app_</code> 前缀</td>
+</tr>
+<tr>
+<td><code>app_secret</code></td>
+<td>string</td>
+<td style="text-align: right;">是</td>
+<td>应用密钥,<code>sk_</code> 前缀</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>string</td>
+<td style="text-align: right;">是</td>
+<td>逗号分隔的授权范围,见 3.2</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{
+  &quot;grant_type&quot;: &quot;CLIENT_CREDENTIALS&quot;,
+  &quot;app_id&quot;: &quot;app_xxxxxxxxxxxx&quot;,
+  &quot;app_secret&quot;: &quot;sk_xxxxxxxxxxxx&quot;,
+  &quot;scope&quot;: &quot;read:media,write:media,read:business:templates,write:business:messages,read:business:messages&quot;
+}
+</code></pre>
+<p>成功响应:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;access_token&quot;: &quot;&lt;access-token&gt;&quot;,
+    &quot;refresh_token&quot;: &quot;&lt;refresh-token&gt;&quot;,
+    &quot;token_type&quot;: &quot;Bearer&quot;,
+    &quot;expires_in&quot;: 3600
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>access_token</code></td>
+<td>访问令牌,放入 <code>Authorization: Bearer &lt;access_token&gt;</code></td>
+</tr>
+<tr>
+<td><code>refresh_token</code></td>
+<td>刷新令牌,用于 <code>REFRESH_TOKEN</code> 续期</td>
+</tr>
+<tr>
+<td><code>token_type</code></td>
+<td>固定 <code>Bearer</code></td>
+</tr>
+<tr>
+<td><code>expires_in</code></td>
+<td>有效期(秒)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zh-32-scope-列表">3.2 scope 列表</h3>
+<table>
+<thead>
+<tr>
+<th>scope</th>
+<th>能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read:media</code></td>
+<td>媒体读取</td>
+</tr>
+<tr>
+<td><code>write:media</code></td>
+<td>媒体上传</td>
+</tr>
+<tr>
+<td><code>read:business:templates</code></td>
+<td>模板列表/详情</td>
+</tr>
+<tr>
+<td><code>write:business:messages</code></td>
+<td>发送消息</td>
+</tr>
+<tr>
+<td><code>read:business:messages</code></td>
+<td>查询发送状态</td>
+</tr>
+</tbody>
+</table>
+<p>scope 以应用实际授权为准,未授权 scope 的请求会被拒绝。</p>
+<h3 id="zh-33-刷新令牌">3.3 刷新令牌</h3>
+<pre><code class="language-json">{
+  &quot;grant_type&quot;: &quot;REFRESH_TOKEN&quot;,
+  &quot;app_id&quot;: &quot;app_xxxxxxxxxxxx&quot;,
+  &quot;app_secret&quot;: &quot;sk_xxxxxxxxxxxx&quot;,
+  &quot;refresh_token&quot;: &quot;&lt;refresh-token&gt;&quot;
+}
+</code></pre>
+<p>响应结构与 3.1 相同。</p>
+<h3 id="zh-34-业务请求公共头">3.4 业务请求公共头</h3>
+<p>除令牌接口外,所有请求必须携带:</p>
+<pre><code class="language-http">Authorization: Bearer &lt;access-token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+</code></pre>
+<p><code>X-Phiz-App-Id</code> 必须与令牌所属应用一致,不一致返回 401/403。</p>
+<h3 id="zh-35-令牌管理建议">3.5 令牌管理建议</h3>
+<ol>
+<li>令牌在 <code>expires_in</code> 到期前 60 秒视为即将过期,提前刷新;</li>
+<li>并发场景下同一应用只保留一个刷新请求在途,避免并发换 token;</li>
+<li>业务请求收到 HTTP 401 时:刷新令牌并<strong>重试一次</strong>;刷新失败则丢弃 <code>refresh_token</code>,回退 <code>CLIENT_CREDENTIALS</code> 重新获取;</li>
+<li>消息类请求(发送消息)不要因 5xx/429 自动重发,防止重复下发,幂等依赖 <code>request_id</code>(见 <a href="#zh-96-webhook-处理与重试">9.6</a>)。</li>
+</ol>
+<h2 id="zh-4-统一响应信封">4. 统一响应信封</h2>
+<p>JSON 业务接口统一响应结构:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: {} }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP 2xx 且 <code>code=200</code></td>
+<td>读取 <code>data</code></td>
+</tr>
+<tr>
+<td>HTTP 401</td>
+<td>刷新 token 后重试一次</td>
+</tr>
+<tr>
+<td>HTTP 400/403/409</td>
+<td>读取 <code>msg</code> 与错误码,按参数/权限错误处理</td>
+</tr>
+<tr>
+<td>HTTP 413</td>
+<td>文件超过大小限制</td>
+</tr>
+<tr>
+<td>HTTP 429</td>
+<td>读取 <code>Retry-After</code> 头退避</td>
+</tr>
+<tr>
+<td>HTTP 5xx 或非 JSON</td>
+<td>视为平台暂不可用,<strong>不自动重发消息</strong></td>
+</tr>
+</tbody>
+</table>
+<p>媒体读取接口例外:可能返回 JSON 信封,也可能直接返回二进制,按 <code>Content-Type</code> 区分(见 <a href="#zh-55-获取媒体">5.5</a>)。</p>
+<h2 id="zh-5-媒体接口">5. 媒体接口</h2>
+<h3 id="zh-51-文件类型与大小限制">5.1 文件类型与大小限制</h3>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>扩展名</th>
+<th style="text-align: right;">上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image</code></td>
+<td>jpg/jpeg/png/gif/bmp/webp</td>
+<td style="text-align: right;">5 MiB</td>
+</tr>
+<tr>
+<td><code>audio</code></td>
+<td>mp3/m4a/aac/ogg/wav/amr</td>
+<td style="text-align: right;">16 MiB</td>
+</tr>
+<tr>
+<td><code>video</code></td>
+<td>mp4/mov/m4v/webm/3gp</td>
+<td style="text-align: right;">16 MiB</td>
+</tr>
+<tr>
+<td><code>document</code></td>
+<td>其他扩展名或无扩展名</td>
+<td style="text-align: right;">100 MiB</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>≤16 MiB 走 <a href="#zh-52-单步上传">5.2 单步直传</a>;超过 16 MiB 走 <a href="#zh-53-分片上传">5.3 分片上传</a>。</p>
+</blockquote>
+<h3 id="zh-52-单步上传">5.2 单步上传</h3>
+<pre><code class="language-http">POST /api/v1.0/common/media
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+Content-Type: multipart/form-data
+</code></pre>
+<p>表单字段:</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th style="text-align: right;">必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td style="text-align: right;">是</td>
+<td><code>image</code> / <code>video</code> / <code>audio</code> / <code>document</code></td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>binary</td>
+<td style="text-align: right;">是</td>
+<td>文件内容</td>
+</tr>
+</tbody>
+</table>
+<p>成功响应:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;id&quot;: &quot;media_123&quot; } }
+</code></pre>
+<p><code>data.id</code> 即媒体 ID,用于发送媒体消息的 <code>image.id</code> 等字段。</p>
+<h3 id="zh-53-分片上传">5.3 分片上传</h3>
+<p>三步:创建会话 → 逐片上传 → 完成。分片大小 <strong>5 MiB</strong>,序号从 <strong>1</strong> 开始。</p>
+<p><strong>① 创建会话</strong></p>
+<pre><code class="language-http">POST /api/v1.0/common/media/sessions
+Content-Type: application/json
+</code></pre>
+<pre><code class="language-json">{
+  &quot;media_type&quot;: &quot;document&quot;,
+  &quot;filename&quot;: &quot;large.zip&quot;,
+  &quot;size&quot;: 73400320,
+  &quot;sha256&quot;: &quot;&lt;文件 sha256,64 位小写 hex,可选&gt;&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th style="text-align: right;">必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>media_type</code></td>
+<td style="text-align: right;">是</td>
+<td>同 5.1 的 <code>type</code></td>
+</tr>
+<tr>
+<td><code>filename</code></td>
+<td style="text-align: right;">是</td>
+<td>文件名</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td style="text-align: right;">是</td>
+<td>文件字节数</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td style="text-align: right;">否</td>
+<td>文件摘要;平台按其去重,<strong>命中已存在文件时直接返回 media_id,免上传</strong></td>
+</tr>
+</tbody>
+</table>
+<p>响应:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;session_id&quot;: &quot;session_123&quot;,
+    &quot;deduplicated&quot;: false,
+    &quot;media_id&quot;: null
+  }
+}
+</code></pre>
+<p><code>deduplicated=true</code> 且带 <code>media_id</code> 时,跳过后续两步,直接使用该 <code>media_id</code>。</p>
+<p><strong>② 上传分片</strong></p>
+<pre><code class="language-http">POST /api/v1.0/common/media/{sessionId}/parts/{partNumber}
+Content-Type: application/octet-stream
+</code></pre>
+<p>请求体为该分片的二进制内容(第 n 片 = 文件第 <code>[(n-1)×5MiB, n×5MiB)</code> 字节)。</p>
+<p>响应:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;part_number&quot;: 1, &quot;etag&quot;: &quot;&lt;etag&gt;&quot; } }
+</code></pre>
+<p>每片的 <code>etag</code> 必须记录,完成时提交。响应未带 <code>part_number</code> 时按请求序号记录。</p>
+<p><strong>③ 完成上传</strong></p>
+<pre><code class="language-http">PATCH /api/v1.0/common/media/sessions/{sessionId}
+Content-Type: application/json
+</code></pre>
+<pre><code class="language-json">{
+  &quot;parts&quot;: [
+    { &quot;partNumber&quot;: 1, &quot;etag&quot;: &quot;etag-1&quot; },
+    { &quot;partNumber&quot;: 2, &quot;etag&quot;: &quot;etag-2&quot; }
+  ]
+}
+</code></pre>
+<p>成功响应:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;id&quot;: &quot;&lt;media_id&gt;&quot; } }
+</code></pre>
+<p><code>data.id</code> 即媒体 ID(当前实现与会话 ID 同值),可直接引用于消息发送。</p>
+<blockquote>
+<p>分片上传失败当前需重新创建会话整体重传;<code>complete</code> 重复提交相同分片清单不应生成多个媒体。</p>
+</blockquote>
+<h3 id="zh-54-media_id-与去重">5.4 media_id 与去重</h3>
+<p>单步与分片上传均支持按文件 sha256 去重:相同内容的文件再次上传会返回平台已存媒体的 ID。用同一 <code>media_id</code> 可向多个接收人发消息,无需重复上传。</p>
+<h3 id="zh-55-获取媒体">5.5 获取媒体</h3>
+<pre><code class="language-http">GET /api/v1.0/common/media/{mediaId}
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+</code></pre>
+<p>两种响应形态,按 <code>Content-Type</code> 判别:</p>
+<ol>
+<li>JSON 元数据:</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;media_123&quot;,
+    &quot;url&quot;: &quot;https://&lt;oss-host&gt;/...?&lt;签名参数&gt;&quot;,
+    &quot;mime_type&quot;: &quot;image/png&quot;,
+    &quot;file_size&quot;: 1024
+  }
+}
+</code></pre>
+<ol start="2">
+<li>直接返回文件二进制。</li>
+</ol>
+<p><code>data.url</code> 为<strong>限时签名地址(约 5 分钟有效)</strong>,过期后需重新调用本接口换取新地址。消息中收到的媒体资源亦通过本接口按 <code>id</code> 获取。</p>
+<h2 id="zh-6-消息发送">6. 消息发送</h2>
+<pre><code class="language-http">POST /api/v1.0/openapi/business/messages
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+Content-Type: application/json
+</code></pre>
+<h3 id="zh-61-公共字段">6.1 公共字段</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th style="text-align: right;">必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request_id</code></td>
+<td>string</td>
+<td style="text-align: right;">是</td>
+<td>幂等键,调用方生成(建议 UUID)。同一请求重试使用原 <code>request_id</code> 和原请求体</td>
+</tr>
+<tr>
+<td><code>to_type</code></td>
+<td>enum</td>
+<td style="text-align: right;">是</td>
+<td><code>phone</code> / <code>open_id</code>。示例统一使用 <code>phone</code>。公开身份支持以网关实际配置为准</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>string</td>
+<td style="text-align: right;">是</td>
+<td><code>phone</code> 用 E.164(如 <code>+5511999999999</code>);<code>open_id</code> 以 <code>pz_</code> 为前缀(如 <code>pz_xxdas2342342</code>)</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>enum</td>
+<td style="text-align: right;">是</td>
+<td><code>text</code> / <code>image</code> / <code>video</code> / <code>audio</code> / <code>document</code> / <code>template</code></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td style="text-align: right;">是</td>
+<td>消息分类:<code>USER_REPLY</code>（24 小时窗口）、<code>UTILITY</code>（需用户授权）。<strong>模板消息必须与模板自身的 category 一致</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="zh-62-文本消息">6.2 文本消息</h3>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;9e4b5f8e-0b5f-4f48-9c4a-a8f7a9e4d0f1&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+5511999999999&quot;,
+  &quot;type&quot;: &quot;text&quot;,
+  &quot;category&quot;: &quot;USER_REPLY&quot;,
+  &quot;text&quot;: { &quot;body&quot;: &quot;您好,我来帮您处理。&quot; }
+}
+</code></pre>
+<h3 id="zh-63-图片消息">6.3 图片消息</h3>
+<p>每条 <code>type=image</code> 消息发送一张图片。<code>image.id</code> 必填，填写第 5 节媒体上传接口返回的 <code>data.id</code>。</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+5511999999999&quot;,
+  &quot;type&quot;: &quot;image&quot;,
+  &quot;category&quot;: &quot;USER_REPLY&quot;,
+  &quot;image&quot;: { &quot;id&quot;: &quot;media_123&quot;, &quot;caption&quot;: &quot;这是订单截图&quot; }
+}
+</code></pre>
+<h3 id="zh-64-音频和文档消息">6.4 音频和文档消息</h3>
+<blockquote>
+<p>当前 Business 服务对下行 <code>type=video</code> 返回 <code>MESSAGE_PROTOCOL_UNSUPPORTED</code>。视频上行回调见第 9.3 节。</p>
+</blockquote>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;document&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;document&quot;: { &quot;id&quot;: &quot;media_456&quot;, &quot;filename&quot;: &quot;invoice.pdf&quot;, &quot;caption&quot;: &quot;您的账单&quot; }
+}
+</code></pre>
+<p>媒体对象字段:</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>适用</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>image</code>、<code>audio</code>、<code>document</code></td>
+<td>必填，填写媒体上传接口返回的 <code>data.id</code></td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td>image/document</td>
+<td>可选说明文字;音频不使用</td>
+</tr>
+<tr>
+<td><code>filename</code></td>
+<td>document</td>
+<td>文件名</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zh-65-模板消息">6.5 模板消息</h3>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+5511999999999&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;order_status&quot;,
+    &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+    &quot;components&quot;: [
+      {
+        &quot;type&quot;: &quot;body&quot;,
+        &quot;parameters&quot;: [
+          { &quot;type&quot;: &quot;text&quot;, &quot;parameter_name&quot;: &quot;order_id&quot;, &quot;text&quot;: &quot;A10001&quot; }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p>规则:</p>
+<ul>
+<li><code>template.code</code> + <code>language.code</code> 定位模板(先经 <a href="#zh-8-消息模板">第 8 节</a>查询);</li>
+<li><code>components[].type</code> 常见为 <code>body</code>(正文本)、<code>header</code>(头部,可含图片);</li>
+<li><code>parameters[]</code> 的 <code>parameter_name</code>、类型、必填、长度限制以模板详情返回的声明为准,缺失或超长会被拒绝;</li>
+<li><code>category</code> 必须与模板审核分类一致。</li>
+</ul>
+<h3 id="zh-66-成功响应">6.6 成功响应</h3>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;message_id&quot;: &quot;80001&quot; } }
+</code></pre>
+<p><code>message_id</code> 用于关联 Webhook 状态事件与状态查询。<strong>该响应只表示平台受理成功</strong>;送达/已读/失败以 <code>business.message.result</code> 事件(或第 7 节查询)为准。</p>
+<h2 id="zh-7-发送状态查询">7. 发送状态查询</h2>
+<p>按消息 ID 查询各接收人的状态(用于 Webhook 丢失后的补偿):</p>
+<pre><code class="language-http">GET /api/v1.0/openapi/business/messages/{messageId}/status
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+</code></pre>
+<p>响应:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;message_id&quot;: &quot;80001&quot;,
+    &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+    &quot;statuses&quot;: [
+      {
+        &quot;id&quot;: &quot;80001&quot;,
+        &quot;status&quot;: &quot;delivered&quot;,
+        &quot;timestamp&quot;: &quot;1795230000&quot;,
+        &quot;errors&quot;: []
+      }
+    ],
+    &quot;next_cursor&quot;: null
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>statuses[].id</code></td>
+<td>即发送接口的 <code>message_id</code></td>
+</tr>
+<tr>
+<td><code>statuses[].status</code></td>
+<td><code>pending</code> / <code>sent</code> / <code>delivered</code> / <code>read</code> / <code>failed</code></td>
+</tr>
+<tr>
+<td><code>statuses[].timestamp</code></td>
+<td>秒级时间戳</td>
+</tr>
+<tr>
+<td><code>statuses[].errors[]</code></td>
+<td>失败时的 <code>code</code>、<code>title</code></td>
+</tr>
+<tr>
+<td><code>next_cursor</code></td>
+<td>分页游标,空/<code>null</code> 表示末页</td>
+</tr>
+</tbody>
+</table>
+<h2 id="zh-8-消息模板">8. 消息模板</h2>
+<h3 id="zh-81-模板列表">8.1 模板列表</h3>
+<pre><code class="language-http">GET /api/v1.0/openapi/business/message-templates?language=zh-CN&amp;pageSize=20&amp;cursor=&lt;cursor&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th style="text-align: right;">必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>language</code></td>
+<td style="text-align: right;">否</td>
+<td>语言码(<code>zh-CN</code> / <code>en-US</code> / <code>pt-PT</code>,连字符格式)</td>
+</tr>
+<tr>
+<td><code>pageSize</code></td>
+<td style="text-align: right;">否</td>
+<td>每页条数</td>
+</tr>
+<tr>
+<td><code>cursor</code></td>
+<td style="text-align: right;">否</td>
+<td>分页游标,首页不传</td>
+</tr>
+</tbody>
+</table>
+<p>响应（当前公开字段为 <code>items</code> 与 <code>nextCursor</code>）：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;code&quot;: &quot;order_status&quot;,
+        &quot;name&quot;: &quot;订单状态&quot;,
+        &quot;category&quot;: &quot;UTILITY&quot;,
+        &quot;version&quot;: 3,
+        &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+        &quot;components&quot;: []
+      }
+    ],
+    &quot;nextCursor&quot;: &quot;&quot;
+  }
+}
+</code></pre>
+<h3 id="zh-82-模板详情">8.2 模板详情</h3>
+<pre><code class="language-http">GET /api/v1.0/openapi/business/message-templates/{code}?language=zh-CN
+</code></pre>
+<p>响应的 <code>components</code> 结构:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;order_status&quot;,
+  &quot;name&quot;: &quot;订单状态&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;version&quot;: 3,
+  &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+  &quot;components&quot;: [
+    {
+      &quot;type&quot;: &quot;body&quot;,
+      &quot;elements&quot;: [ { &quot;type&quot;: &quot;TEXT&quot;, &quot;text&quot;: &quot;订单 {{order_id}} 已发货&quot; } ],
+      &quot;parameters&quot;: [
+        {
+          &quot;parameter_name&quot;: &quot;order_id&quot;,
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;valueType&quot;: &quot;STRING&quot;,
+          &quot;required&quot;: true,
+          &quot;maxLength&quot;: 64
+        }
+      ]
+    },
+    {
+      &quot;type&quot;: &quot;buttons&quot;,
+      &quot;buttons&quot;: [ { &quot;id&quot;: &quot;btn_1&quot;, &quot;type&quot;: &quot;QuickReply&quot;, &quot;label&quot;: &quot;查看物流&quot;, &quot;text&quot;: &quot;请帮我查看物流&quot;, &quot;options&quot;: [] } ],
+      &quot;parameters&quot;: []
+    }
+  ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>header</code></td>
+<td>头部;<code>elements</code> 可为文本或 <code>IMAGE</code>(<code>mediaId</code> 指向已上传图片)</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>正文;<code>{{parameter_name}}</code> 为变量占位,按 <code>parameters</code> 声明填值</td>
+</tr>
+<tr>
+<td><code>footer</code></td>
+<td>尾部文本</td>
+</tr>
+<tr>
+<td><code>buttons</code></td>
+<td>模板按钮组</td>
+</tr>
+</tbody>
+</table>
+<p><code>parameters[]</code> 声明变量约束(<code>parameter_name</code>/<code>type</code>/<code>required</code>/<code>maxLength</code>/<code>allowedValues</code>),发送模板消息时的实参必须满足声明。</p>
+<h3 id="zh-83-模板布局与消息类型">8.3 模板布局与消息类型</h3>
+<p>模板详情的 <code>components</code> 是模板固定布局。发送请求只传模板编号、语言和变量值，不重新提交按钮文案、列表行、模板分类或模板定义。当前实现支持以下布局组合。</p>
+<table>
+<thead>
+<tr>
+<th>布局</th>
+<th>内容</th>
+<th>发送时可变参数</th>
+<th>当前规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>header</code></td>
+<td>一个或多个文本或媒体元素</td>
+<td><code>text</code>、<code>image</code>、<code>video</code>、<code>document</code></td>
+<td>媒体对象的 <code>id</code> 填写上传接口返回的 <code>data.id</code></td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>一个或多个文本／媒体元素</td>
+<td>按模板声明逐项传值</td>
+<td>文本变量按名称精确匹配，未知、缺失、重复参数拒绝</td>
+</tr>
+<tr>
+<td><code>footer</code></td>
+<td>固定文本或媒体</td>
+<td>模板声明的媒体参数</td>
+<td>文字固定</td>
+</tr>
+<tr>
+<td><code>buttons</code></td>
+<td>QuickReply、Link、Submit</td>
+<td>当前不接收按钮动态参数</td>
+<td>文案、动作 ID、目标和选项来自模板快照</td>
+</tr>
+</tbody>
+</table>
+<p>文字模板详情示例。</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;body&quot;,
+  &quot;elements&quot;: [
+    { &quot;type&quot;: &quot;TEXT&quot;, &quot;text&quot;: &quot;订单 {{order_no}} 已发货&quot; }
+  ],
+  &quot;parameters&quot;: [
+    {
+      &quot;parameter_name&quot;: &quot;order_no&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;valueType&quot;: &quot;STRING&quot;,
+      &quot;required&quot;: true,
+      &quot;maxLength&quot;: 32
+    }
+  ]
+}
+</code></pre>
+<p>媒体模板详情示例。</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;header&quot;,
+  &quot;elements&quot;: [
+    { &quot;type&quot;: &quot;DOCUMENT&quot;, &quot;mediaVariable&quot;: &quot;billing_document&quot; }
+  ],
+  &quot;parameters&quot;: [
+    {
+      &quot;parameter_name&quot;: &quot;billing_document&quot;,
+      &quot;type&quot;: &quot;document&quot;,
+      &quot;valueType&quot;: &quot;MEDIA_REF&quot;,
+      &quot;required&quot;: true
+    }
+  ]
+}
+</code></pre>
+<p><code>parameters[].type</code> 当前使用 <code>text</code>、<code>image</code>、<code>video</code>、<code>document</code>。媒体参数使用与类型同名的对象，<code>id</code> 填写第 5 节媒体上传接口返回的 <code>data.id</code>。</p>
+<h3 id="zh-84-图文模板">8.4 图文模板</h3>
+<p>图文消息由 <code>header</code> 媒体、<code>body</code> 文本和可选 <code>footer</code> 组成。发送时只填写模板定义的变量。</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_image_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+8613800000000&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;order_image_notice&quot;,
+    &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+    &quot;components&quot;: [
+      {
+        &quot;type&quot;: &quot;header&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;type&quot;: &quot;image&quot;,
+            &quot;parameter_name&quot;: &quot;cover&quot;,
+            &quot;image&quot;: { &quot;id&quot;: &quot;media_image_001&quot; }
+          }
+        ]
+      },
+      {
+        &quot;type&quot;: &quot;body&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;type&quot;: &quot;text&quot;,
+            &quot;parameter_name&quot;: &quot;order_no&quot;,
+            &quot;text&quot;: &quot;A10001&quot;
+          }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p><code>parameter_name</code> 必须与模板详情中的声明一致。</p>
+<h3 id="zh-85-带按钮回复的模板">8.5 带按钮回复的模板</h3>
+<p>先查询模板详情，在 <code>components</code> 中找到 <code>type=buttons</code> 的组件，查看其中每个 <code>buttons[].type</code>。这个值由模板定义固定。调用发送接口时，顶层 <code>type</code> 填 <code>template</code>，<code>template.code</code> 填包含所需按钮类型的模板编号，<code>template.language.code</code> 填模板语言。<code>template.components</code> 只填写正文、媒体等模板变量。固定模板可省略 <code>components</code>。</p>
+<table>
+<thead>
+<tr>
+<th>对接场景</th>
+<th>模板详情的 <code>buttons[].type</code></th>
+<th>模板里的按钮字段</th>
+<th>用户点击后如何处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户回复一句固定文字</td>
+<td><code>QuickReply</code></td>
+<td><code>id</code> 为按钮标识，<code>label</code> 为界面文案，<code>text</code> 为实际发送的文字</td>
+<td>收到 <code>type=text</code>，从 <code>text.body</code> 读取用户回复</td>
+</tr>
+<tr>
+<td>后端按按钮标识执行操作</td>
+<td><code>Submit</code></td>
+<td><code>id</code> 为动作标识，<code>label</code> 为界面文案</td>
+<td>收到 <code>type=button</code>，用 <code>button.action_id</code> 判断操作，用 <code>context.id</code> 关联原下行消息</td>
+</tr>
+<tr>
+<td>用户选择一个选项</td>
+<td><code>Submit</code></td>
+<td>在 <code>options</code> 中配置各选项的 <code>id</code> 和 <code>label</code></td>
+<td>按第 9.4 节读取选项 ID。列表模板示例见第 8.6 节</td>
+</tr>
+<tr>
+<td>打开网页</td>
+<td><code>Link</code></td>
+<td><code>id</code> 为按钮标识，<code>label</code> 为界面文案，<code>url</code> 为模板配置的地址</td>
+<td>打开网页</td>
+</tr>
+</tbody>
+</table>
+<p>以下模板详情片段展示同一个模板中三种按钮的字段。其固定正文和按钮随模板发送。</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;buttons&quot;,
+  &quot;title&quot;: &quot;订单处理&quot;,
+  &quot;description&quot;: &quot;请选择操作&quot;,
+  &quot;buttons&quot;: [
+    {
+      &quot;id&quot;: &quot;ask_delivery&quot;,
+      &quot;type&quot;: &quot;QuickReply&quot;,
+      &quot;label&quot;: &quot;咨询物流&quot;,
+      &quot;text&quot;: &quot;请帮我查询物流&quot;
+    },
+    {
+      &quot;id&quot;: &quot;confirm_receipt&quot;,
+      &quot;type&quot;: &quot;Submit&quot;,
+      &quot;label&quot;: &quot;确认收货&quot;,
+      &quot;options&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;open_detail&quot;,
+      &quot;type&quot;: &quot;Link&quot;,
+      &quot;label&quot;: &quot;查看详情&quot;,
+      &quot;url&quot;: &quot;https://example.com/orders/A10001&quot;
+    }
+  ],
+  &quot;parameters&quot;: []
+}
+</code></pre>
+<p>动作 <code>id</code> 在模板内必须唯一。</p>
+<p>选用示例模板 <code>order_actions</code> 时，发送请求如下。服务端根据模板编号带上已配置的按钮。</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_order_actions_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;order_actions&quot;,
+    &quot;language&quot;: {
+      &quot;code&quot;: &quot;zh-CN&quot;
+    }
+  }
+}
+</code></pre>
+<h3 id="zh-86-list-选择回复">8.6 List 选择回复</h3>
+<p>当前实现把列表选择建模为 <code>buttons</code> 中的 <code>Submit</code> 动作及 <code>options</code>，不是发送请求中的独立 <code>list</code> 字段。列表仅支持单选。</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;buttons&quot;,
+  &quot;title&quot;: &quot;选择账单&quot;,
+  &quot;description&quot;: &quot;请选择要下载的月份&quot;,
+  &quot;buttons&quot;: [
+    {
+      &quot;id&quot;: &quot;select_bill&quot;,
+      &quot;type&quot;: &quot;Submit&quot;,
+      &quot;label&quot;: &quot;选择月份&quot;,
+      &quot;options&quot;: [
+        { &quot;id&quot;: &quot;2026-10&quot;, &quot;label&quot;: &quot;2026 年 10 月&quot; },
+        { &quot;id&quot;: &quot;2026-11&quot;, &quot;label&quot;: &quot;2026 年 11 月&quot; }
+      ]
+    }
+  ],
+  &quot;parameters&quot;: []
+}
+</code></pre>
+<p>列表选项位于模板定义中。配置多个选项时，用户每次提交一个选项。不同回调形态见 9.4。</p>
+<p>发送示例使用带固定正文和动作的模板，省略 <code>components</code>。</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_bill_selection_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;bill_selection&quot;,
+    &quot;language&quot;: {
+      &quot;code&quot;: &quot;zh-CN&quot;
+    }
+  }
+}
+</code></pre>
+<h3 id="zh-87-带文件回复的账单模板">8.7 带文件回复的账单模板</h3>
+<p>账单类模板可在 <code>header</code> 放一个 <code>Document</code> 媒体变量，正文放账单说明或账单号。先上传账单文件，再将响应 <code>data.id</code> 填入 <code>document.id</code>。</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_bill_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;monthly_bill&quot;,
+    &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+    &quot;components&quot;: [
+      {
+        &quot;type&quot;: &quot;header&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;type&quot;: &quot;document&quot;,
+            &quot;parameter_name&quot;: &quot;bill_file&quot;,
+            &quot;document&quot;: {
+              &quot;id&quot;: &quot;media_bill_2026_11&quot;,
+              &quot;filename&quot;: &quot;2026-11-bill.pdf&quot;
+            }
+          }
+        ]
+      },
+      {
+        &quot;type&quot;: &quot;body&quot;,
+        &quot;parameters&quot;: [
+          { &quot;type&quot;: &quot;text&quot;, &quot;parameter_name&quot;: &quot;bill_month&quot;, &quot;text&quot;: &quot;2026-11&quot; }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p>模板账单的说明文字填写在正文变量中。<code>document.filename</code> 可选。</p>
+<h2 id="zh-9-webhook-事件回调">9. Webhook 事件回调</h2>
+<p>开放事件平台向商户配置的 URL 发起 HTTP POST。最终商户回调由组包器生成四层结构，根对象固定为 <code>object=phizapp_business_account</code>，再依次包含 <code>entry[]</code>、<code>changes[]</code> 和 <code>value</code>。按 <code>entry[].changes[].change_type</code> 区分 <code>business.message.received</code> 和 <code>business.message.result</code>，在 <code>value</code> 读取业务数据。<code>value.messaging_product</code> 固定为 <code>phizapp</code>。</p>
+<h3 id="zh-91-回调验证与签名">9.1 回调验证与签名</h3>
+<p>启用回调前，平台通过 GET 请求发送 <code>hub.mode=subscribe</code>、<code>hub.verify_token</code> 和 <code>hub.challenge</code>。验证令牌后返回 HTTP 200，响应正文原样回显 challenge。</p>
+<p>POST 请求使用 <code>X-Phiz-App-Id</code> 标识应用，<code>X-Phiz-Delivery-Id</code> 标识投递，<code>X-Phiz-Key-Version</code> 标识签名密钥版本。签名输入为 <code>X-Phiz-Timestamp</code> 的 Unix 秒字符串、一个英文句点和原始请求体字节的拼接。以应用签名密钥计算 HMAC-SHA256，并与 <code>X-Phiz-Signature-256</code> 比对。签名格式为 <code>sha256=</code> 后接 64 位小写十六进制。</p>
+<h3 id="zh-92-用户消息公共结构">9.2 用户消息公共结构</h3>
+<p><code>entry[].id</code> 为商业号编号，应用归属取 <code>X-Phiz-App-Id</code> 请求头。平台将 <code>messages[].from</code> 与 <code>contacts[].open_id</code> 映射为该应用内同一用户的公开标识。每个当前商业号进线事件含一条消息。消息 <code>id</code> 是本次上行的 ID，<code>timestamp</code> 是原事实的 Unix 秒字符串。<code>context.id</code> 在引用和互动场景指向来源消息。启用顺序投递时，<code>value</code> 还带 <code>message_seq</code> 和 <code>event_id</code>。</p>
+<pre><code class="language-json">{
+  &quot;object&quot;: &quot;phizapp_business_account&quot;,
+  &quot;entry&quot;: [
+    {
+      &quot;id&quot;: &quot;BA001&quot;,
+      &quot;changes&quot;: [
+        {
+          &quot;change_type&quot;: &quot;business.message.received&quot;,
+          &quot;value&quot;: {
+            &quot;messaging_product&quot;: &quot;phizapp&quot;,
+            &quot;metadata&quot;: {
+              &quot;business_no&quot;: &quot;BA001&quot;
+            },
+            &quot;contacts&quot;: [
+              {
+                &quot;open_id&quot;: &quot;ou_customer_001&quot;
+              }
+            ],
+            &quot;messages&quot;: [
+              {
+                &quot;from&quot;: &quot;ou_customer_001&quot;,
+                &quot;id&quot;: &quot;90001&quot;,
+                &quot;timestamp&quot;: &quot;1792713600&quot;,
+                &quot;type&quot;: &quot;text&quot;,
+                &quot;text&quot;: {
+                  &quot;body&quot;: &quot;你好&quot;
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<h3 id="zh-93-按消息类型读取-messages">9.3 按消息类型读取 messages</h3>
+<p>从 <code>value.messages[]</code> 读取每条消息，按 <code>type</code> 选择对应的内容字段。下列示例为单条消息的内容片段，公共字段见 9.2。</p>
+<h4 id="zh-931-文本">9.3.1 文本</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;text&quot;,
+  &quot;text&quot;: { &quot;body&quot;: &quot;请查询订单 A10001&quot; }
+}
+</code></pre>
+<p><code>text.body</code> 为用户实际发送文字。引用消息会额外带 <code>context.id</code>，其值是被引用消息的 Business <code>message_id</code>。</p>
+<h4 id="zh-932-图片">9.3.2 图片</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;image&quot;,
+  &quot;image&quot;: [
+    { &quot;id&quot;: &quot;media_image_001&quot; },
+    { &quot;id&quot;: &quot;media_image_002&quot; }
+  ],
+  &quot;caption&quot;: [ &quot;付款凭证&quot; ]
+}
+</code></pre>
+<p><code>image</code> 是按原消息顺序排列的资源引用数组，单图也使用数组。<code>caption</code> 是消息级数组，最多保留一段非空说明。历史单图数据可能是一个对象，接入方应兼容对象和数组两种存量形态。</p>
+<h4 id="zh-933-视频">9.3.3 视频</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;video&quot;,
+  &quot;video&quot;: {
+    &quot;id&quot;: &quot;media_video_001&quot;,
+    &quot;caption&quot;: &quot;操作演示&quot;
+  }
+}
+</code></pre>
+<p>视频对象使用 <code>id</code>，可带 <code>caption</code>。事件不返回下载 URL。</p>
+<h4 id="zh-934-音频">9.3.4 音频</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;audio&quot;,
+  &quot;audio&quot;: { &quot;id&quot;: &quot;media_audio_001&quot; }
+}
+</code></pre>
+<p>音频对象只使用 <code>id</code>。Business 将协议中的语音内容归一为 <code>audio</code>，不带 <code>caption</code>。</p>
+<h4 id="zh-935-文档或账单文件">9.3.5 文档或账单文件</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;document&quot;,
+  &quot;document&quot;: {
+    &quot;id&quot;: &quot;media_bill_2026_11&quot;,
+    &quot;filename&quot;: &quot;2026-11-bill.pdf&quot;,
+    &quot;caption&quot;: &quot;11 月账单&quot;
+  }
+}
+</code></pre>
+<p>文档对象使用 <code>id</code>，<code>filename</code> 和 <code>caption</code> 按原消息存在情况返回。通过媒体接口换取下载地址，事件本身不携带 URL 或文件内容。</p>
+<h3 id="zh-94-按钮和列表选择事件">9.4 按钮和列表选择事件</h3>
+<p>互动事件仍属于 <code>business.message.received</code>，通过 <code>messages[].type</code> 分流。</p>
+<p><strong>单选项按钮回复</strong></p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;interactive&quot;,
+  &quot;interactive&quot;: {
+    &quot;type&quot;: &quot;button_reply&quot;,
+    &quot;button_reply&quot;: {
+      &quot;id&quot;: &quot;confirmed&quot;,
+      &quot;title&quot;: &quot;确认收货&quot;
+    }
+  },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80001&quot; }
+}
+</code></pre>
+<p><strong>列表单选回复</strong></p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;interactive&quot;,
+  &quot;interactive&quot;: {
+    &quot;type&quot;: &quot;list_reply&quot;,
+    &quot;list_reply&quot;: {
+      &quot;id&quot;: &quot;2026-11&quot;,
+      &quot;title&quot;: &quot;2026 年 11 月&quot;
+    }
+  },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80002&quot; }
+}
+</code></pre>
+<p>带结构化选项信息的 Submit 按选项数量分流。配置一个选项时为 <code>button_reply</code>，配置多个选项且选择其中一个时为 <code>list_reply</code>。回调中的 <code>id</code> 是选项 ID，<code>title</code> 是选项标题。<code>list_reply.description</code> 随来源信息存在时返回。<code>context.id</code> 可用于关联原下行消息。</p>
+<p><strong>直接 Submit 与仅带动作标识的 Submit</strong></p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;button&quot;,
+  &quot;button&quot;: { &quot;action_id&quot;: &quot;confirm_receipt&quot;, &quot;text&quot;: &quot;确认收货&quot; },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80001&quot; }
+}
+</code></pre>
+<p>客户端提交未携带结构化回复信息时，<code>button</code> 仅带 <code>action_id</code>，有选项时另带 <code>selected_option_ids</code>，最多一个 ID。</p>
+<p><strong>模板 QuickReply</strong></p>
+<p>模板 <code>QuickReply</code> 的点击在新版 PB 协议中会作为新的普通文字上行消息投影，正文取模板按钮固定的 <code>text</code>。历史事件可能出现以下动作结构。</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;button&quot;,
+  &quot;button&quot;: {
+    &quot;payload&quot;: &quot;contact_support&quot;,
+    &quot;text&quot;: &quot;咨询客服&quot;
+  },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80003&quot; }
+}
+</code></pre>
+<h3 id="zh-95-下行状态事件">9.5 下行状态事件</h3>
+<p>当 <code>change_type=business.message.result</code> 时，在 <code>value.statuses[]</code> 读取状态。下例展示该 <code>value</code> 的业务字段。</p>
+<pre><code class="language-json">{
+  &quot;metadata&quot;: { &quot;business_no&quot;: &quot;BA001&quot; },
+  &quot;statuses&quot;: [
+    {
+      &quot;id&quot;: &quot;80001&quot;,
+      &quot;recipient_id&quot;: &quot;ou_customer_001&quot;,
+      &quot;status&quot;: &quot;delivered&quot;,
+      &quot;timestamp&quot;: &quot;1792713653&quot;
+    }
+  ]
+}
+</code></pre>
+<p><code>status</code> 当前为 <code>sent</code>、<code>delivered</code>、<code>read</code> 或 <code>failed</code>。<code>errors</code> 仅在失败时返回受控 <code>code</code> 与 <code>title</code>。每个状态事件只有一个 <code>statuses</code> 元素，<code>id</code> 与发送接口返回的 <code>message_id</code> 一致。</p>
+<p><code>recipient_id</code> 为接收方在当前应用中的公开标识。</p>
+<h3 id="zh-96-webhook-处理与重试">9.6 Webhook 处理与重试</h3>
+<ul>
+<li>按 <code>X-Phiz-Delivery-Id</code> 去重。普通回调成功处理后返回 HTTP 200，收到同一投递的重试时仍返回成功。</li>
+<li>顺序投递同样使用 HTTP 2xx 确认成功。启用顺序投递的商户可读取 <code>value.message_seq</code>。</li>
+<li>以发送返回的 <code>message_id</code> 关联状态事件。成功阶段按 <code>sent</code>、<code>delivered</code>、<code>read</code> 前进。<code>failed</code> 是失败终态，遇到与送达或已读冲突的记录时，用状态查询核对。</li>
+</ul>
+<h2 id="zh-10-错误码">10. 错误码</h2>
+<p>HTTP 状态与平台业务错误的关系:</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th style="text-align: right;">HTTP</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>令牌无效/过期</td>
+<td style="text-align: right;">401</td>
+<td>刷新后重试一次</td>
+</tr>
+<tr>
+<td>AppID 与令牌不匹配</td>
+<td style="text-align: right;">401/403</td>
+<td>校验 <code>X-Phiz-App-Id</code></td>
+</tr>
+<tr>
+<td>接收人类型不支持</td>
+<td style="text-align: right;">400</td>
+<td>如 <code>INVALID_RECIPIENT_TYPE</code>,核对 <code>to_type</code></td>
+</tr>
+<tr>
+<td>参数校验失败</td>
+<td style="text-align: right;">400</td>
+<td>响应 <code>msg</code> 带字段与原因</td>
+</tr>
+<tr>
+<td>category 与模板不匹配</td>
+<td style="text-align: right;">400</td>
+<td>以模板详情 <code>category</code> 为准</td>
+</tr>
+<tr>
+<td>media_id 不存在/失效</td>
+<td style="text-align: right;">400/404</td>
+<td>重新上传</td>
+</tr>
+<tr>
+<td>分片会话过期</td>
+<td style="text-align: right;">409/410</td>
+<td>重新创建会话整体重传</td>
+</tr>
+<tr>
+<td>请求幂等冲突</td>
+<td style="text-align: right;">409</td>
+<td>重试使用原请求体。通用异参拒绝由网关联调确认</td>
+</tr>
+<tr>
+<td>限流</td>
+<td style="text-align: right;">429</td>
+<td>读取 <code>Retry-After</code> 退避</td>
+</tr>
+<tr>
+<td>文件超限</td>
+<td style="text-align: right;">413</td>
+<td>对照 5.1 限制</td>
+</tr>
+<tr>
+<td>Webhook 签名失败/时间戳超窗</td>
+<td style="text-align: right;">401</td>
+<td>核对 9.1 的签名规则</td>
+</tr>
+</tbody>
+</table>
+<p>错误响应保持 JSON 格式(<code>code</code> 非 200,<code>msg</code> 为可读错误)。</p>
+<h2 id="zh-11-联调检查单">11. 联调检查单</h2>
+<p>按序验证,全部通过即可上线:</p>
+<ol>
+<li><code>CLIENT_CREDENTIALS</code> 取 token,确认 <code>expires_in</code> 与 scope 生效;</li>
+<li>发送文本消息,记录 <code>request_id</code> 与 <code>message_id</code>;</li>
+<li>重发同一 <code>request_id</code>(同请求体)→ 返回同一 <code>message_id</code>;异参冲突行为需在网关联调确认;</li>
+<li>单步上传图片，将响应 <code>data.id</code> 填入 <code>image.id</code> 后发送。</li>
+<li>对大于 16 MiB 的文件完成分片上传，将完成响应的 <code>data.id</code> 填入 <code>document.id</code> 后发送。</li>
+<li>相同文件重复上传,确认 sha256 去重返回同 <code>media_id</code>;</li>
+<li>GET 媒体元数据,确认 <code>url</code> 可下载且约 5 分钟后过期重取;</li>
+<li>模板列表分页 → 详情 → 发送模板消息(变量满足 <code>parameters</code> 声明、category 匹配);</li>
+<li>Webhook GET 验证(challenge 回显);</li>
+<li>Webhook POST 签名(hmac/timestamp/重复投递去重);</li>
+<li>接收 <code>business.message.received</code> 事件,按媒体 <code>id</code> 下载进线图片;</li>
+<li>接收 <code>business.message.result</code> 四种状态,核对 <code>id</code> 关联与状态等级合并;</li>
+<li>401 → 刷新令牌 → 重试成功;刷新令牌失效 → 回退 <code>CLIENT_CREDENTIALS</code>。</li>
+</ol>
+<h2 id="zh-安全约定">安全约定</h2>
+<ul>
+<li><code>app_secret</code>、Webhook 签名密钥、verify token 由商户侧妥善保管,不进入客户端代码、Git 仓库、日志;</li>
+<li>浏览器直连场景需注意:<code>app_secret</code> 属机密,<strong>不建议</strong>在纯前端持有,应由服务端代理换取 token;</li>
+<li>日志中不记录令牌、签名原文与完整消息正文。</li>
+</ul>
+</main>
+</div>
+</div><div class="langblk" id="blk-en" lang="en">
+<div class="layout">
+<aside>
+  <div class="brand"><b>Phiz Open Platform</b><span>API Reference · v1.0 · 2026-12-04</span></div>
+  <nav><ul><li class="top"><a href="#en-目录">Table of Contents</a></li><li class="top"><a href="#en-1-基础信息">1. Basics</a></li><li class="sub"><a href="#en-11-环境地址">1.1 Environment Endpoints</a></li><li class="sub"><a href="#en-12-通用约定">1.2 General Conventions</a></li><li class="sub"><a href="#en-13-接入前提">1.3 Onboarding Prerequisites</a></li><li class="top"><a href="#en-2-对接流程总览">2. Integration Flow Overview</a></li><li class="sub"><a href="#en-分步说明">Step-by-step</a></li><li class="top"><a href="#en-3-鉴权获取与刷新令牌">3. Authentication: Getting and Refreshing Tokens</a></li><li class="sub"><a href="#en-31-获取访问令牌">3.1 Get an Access Token</a></li><li class="sub"><a href="#en-32-scope-列表">3.2 Scope List</a></li><li class="sub"><a href="#en-33-刷新令牌">3.3 Refresh the Token</a></li><li class="sub"><a href="#en-34-业务请求公共头">3.4 Common Headers for Business Requests</a></li><li class="sub"><a href="#en-35-令牌管理建议">3.5 Token Management Recommendations</a></li><li class="top"><a href="#en-4-统一响应信封">4. Unified Response Envelope</a></li><li class="top"><a href="#en-5-媒体接口">5. Media API</a></li><li class="sub"><a href="#en-51-文件类型与大小限制">5.1 File Types and Size Limits</a></li><li class="sub"><a href="#en-52-单步上传">5.2 Single-Step Upload</a></li><li class="sub"><a href="#en-53-分片上传">5.3 Multipart Upload</a></li><li class="sub"><a href="#en-54-media_id-与去重">5.4 media_id and Deduplication</a></li><li class="sub"><a href="#en-55-获取媒体">5.5 Get Media</a></li><li class="top"><a href="#en-6-消息发送">6. Sending Messages</a></li><li class="sub"><a href="#en-61-公共字段">6.1 Common Fields</a></li><li class="sub"><a href="#en-62-文本消息">6.2 Text Messages</a></li><li class="sub"><a href="#en-63-图片消息">6.3 Image Messages</a></li><li class="sub"><a href="#en-64-音频和文档消息">6.4 Audio and Document Messages</a></li><li class="sub"><a href="#en-65-模板消息">6.5 Template Messages</a></li><li class="sub"><a href="#en-66-成功响应">6.6 Success Response</a></li><li class="top"><a href="#en-7-发送状态查询">7. Delivery Status Query</a></li><li class="top"><a href="#en-8-消息模板">8. Message Templates</a></li><li class="sub"><a href="#en-81-模板列表">8.1 Template List</a></li><li class="sub"><a href="#en-82-模板详情">8.2 Template Detail</a></li><li class="sub"><a href="#en-83-模板布局与消息类型">8.3 Template Layouts and Message Types</a></li><li class="sub"><a href="#en-84-图文模板">8.4 Rich Text Templates</a></li><li class="sub"><a href="#en-85-带按钮回复的模板">8.5 Templates with Reply Buttons</a></li><li class="sub"><a href="#en-86-list-选择回复">8.6 List Selection Replies</a></li><li class="sub"><a href="#en-87-带文件回复的账单模板">8.7 Invoice Templates with File Replies</a></li><li class="top"><a href="#en-9-webhook-事件回调">9. Webhook Event Callbacks</a></li><li class="sub"><a href="#en-91-回调验证与签名">9.1 Callback Verification and Signature</a></li><li class="sub"><a href="#en-92-用户消息公共结构">9.2 Common Structure of User Messages</a></li><li class="sub"><a href="#en-93-按消息类型读取-messages">9.3 Reading messages by Message Type</a></li><li class="sub"><a href="#en-94-按钮和列表选择事件">9.4 Button and List Selection Events</a></li><li class="sub"><a href="#en-95-下行状态事件">9.5 Downstream Status Events</a></li><li class="sub"><a href="#en-96-webhook-处理与重试">9.6 Webhook Handling and Retries</a></li><li class="top"><a href="#en-10-错误码">10. Error Codes</a></li><li class="top"><a href="#en-11-联调检查单">11. Integration Testing Checklist</a></li><li class="top"><a href="#en-安全约定">Security Conventions</a></li></ul></nav>
+</aside>
+<main>
+<h1 id="phiz-open-platform-external-api-documentation">Phiz Open Platform External API Documentation</h1>
+<p>For merchants and developers integrating Phiz Business Account messaging, covering authentication, media, message sending, templates, and Webhooks.</p>
+<blockquote>
+<p><strong>Version</strong>: v1.0 · <strong>Updated</strong>: 2026-12-04</p>
+</blockquote>
+<h2 id="en-目录">Table of Contents</h2>
+<ul>
+<li><a href="#en-1-基础信息">1. Basics</a></li>
+<li><a href="#en-2-对接流程总览">2. Integration Flow Overview</a></li>
+<li><a href="#en-3-鉴权获取与刷新令牌">3. Authentication: Getting and Refreshing Tokens</a></li>
+<li><a href="#en-4-统一响应信封">4. Unified Response Envelope</a></li>
+<li><a href="#en-5-媒体接口">5. Media API</a></li>
+<li><a href="#en-6-消息发送">6. Sending Messages</a></li>
+<li><a href="#en-7-发送状态查询">7. Delivery Status Query</a></li>
+<li><a href="#en-8-消息模板">8. Message Templates</a></li>
+<li><a href="#en-83-模板布局与消息类型">8.3 Template Layouts and Message Types</a></li>
+<li><a href="#en-84-图文模板">8.4 Rich Text Templates</a></li>
+<li><a href="#en-85-带按钮回复的模板">8.5 Templates with Reply Buttons</a></li>
+<li><a href="#en-86-list-选择回复">8.6 List Selection Replies</a></li>
+<li><a href="#en-87-带文件回复的账单模板">8.7 Invoice Templates with File Replies</a></li>
+<li><a href="#en-9-webhook-事件回调">9. Webhook Event Callbacks</a></li>
+<li><a href="#en-93-按消息类型读取-messages">9.3 Reading messages by Message Type</a></li>
+<li><a href="#en-94-按钮和列表选择事件">9.4 Button and List Selection Events</a></li>
+<li><a href="#en-95-下行状态事件">9.5 Downstream Status Events</a></li>
+<li><a href="#en-10-错误码">10. Error Codes</a></li>
+<li><a href="#en-11-联调检查单">11. Integration Testing Checklist</a></li>
+</ul>
+<h2 id="en-1-基础信息">1. Basics</h2>
+<h3 id="en-11-环境地址">1.1 Environment Endpoints</h3>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Gateway URL</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production</td>
+<td><code>https://open.phizchat.com</code></td>
+<td>Live integration endpoint</td>
+</tr>
+<tr>
+<td>Test</td>
+<td><code>https://open-test.phiz-internal.com</code></td>
+<td>Internal domain; requires internal network/VPN access to resolve</td>
+</tr>
+</tbody>
+</table>
+<p>All API paths start with <code>/api</code>; the Gateway strips this prefix before forwarding (callers should always include <code>/api</code>):</p>
+<pre><code class="language-text">https://open.phizchat.com/api/oauth2/token   →  Gateway /oauth2/token
+https://open.phizchat.com/api/v1.0/common/media  →  Gateway /v1.0/common/media
+</code></pre>
+<h3 id="en-12-通用约定">1.2 General Conventions</h3>
+<ul>
+<li>Request/response bodies are JSON (except media upload, see Section 5);</li>
+<li>Field naming: business fields use <code>snake_case</code> throughout (including the token endpoints); defer to each endpoint's examples;</li>
+<li>Character encoding is UTF-8;</li>
+<li>Timestamps: message and status <code>timestamp</code> fields in merchant Webhooks use Unix seconds as strings.</li>
+</ul>
+<h3 id="en-13-接入前提">1.3 Onboarding Prerequisites</h3>
+<p>Complete the following on the platform side before integrating:</p>
+<ol>
+<li>Register an Open Platform app to obtain an <code>AppID</code> (<code>app_</code> prefix) and <code>AppSecret</code> (<code>sk_</code> prefix);</li>
+<li>Confirm the list of scopes authorized for your app (see <a href="#en-32-scope-列表">3.2</a>);</li>
+<li>Configure the Webhook callback URL, verify token, and signing secret (see Section 9).</li>
+</ol>
+<h2 id="en-2-对接流程总览">2. Integration Flow Overview</h2>
+<p><strong>Minimal integration path</strong>: get a token → send a text message → receive status Webhooks. Add media and template messages as needed.</p>
+<h3 id="en-分步说明">Step-by-step</h3>
+<ol>
+<li><strong>Get a token</strong>: exchange <code>CLIENT_CREDENTIALS</code> for an <code>access_token</code> (valid for <code>expires_in</code> seconds). All subsequent business requests carry both the <code>Authorization: Bearer &lt;token&gt;</code> and <code>X-Phiz-App-Id: &lt;app_id&gt;</code> headers;</li>
+<li><strong>Upload media</strong> (before sending image/audio/document messages): ≤16 MiB uses single-step upload, &gt;16 MiB uses a multipart session; after the upload completes, use the response <code>data.id</code> as the media ID in send requests.</li>
+<li><strong>Send messages</strong>: <code>request_id</code> is the idempotency key; resubmitting the same key returns the original <code>message_id</code>. The response only means the platform has <strong>accepted</strong> the request; delivery results are determined by Webhook status events;</li>
+<li><strong>Receive Webhooks</strong>: the platform delivers inbound messages (<code>business.message.received</code>) and delivery statuses (<code>business.message.result</code>) to the merchant callback URL; the callback must pass GET verification and POST signature validation.</li>
+</ol>
+<h2 id="en-3-鉴权获取与刷新令牌">3. Authentication: Getting and Refreshing Tokens</h2>
+<h3 id="en-31-获取访问令牌">3.1 Get an Access Token</h3>
+<pre><code class="language-http">POST /api/oauth2/token
+Content-Type: application/json
+</code></pre>
+<p>Request body (<code>CLIENT_CREDENTIALS</code>, for initial/full authentication):</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th style="text-align: right;">Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grant_type</code></td>
+<td>string</td>
+<td style="text-align: right;">Yes</td>
+<td>Fixed value <code>CLIENT_CREDENTIALS</code></td>
+</tr>
+<tr>
+<td><code>app_id</code></td>
+<td>string</td>
+<td style="text-align: right;">Yes</td>
+<td>App ID with <code>app_</code> prefix</td>
+</tr>
+<tr>
+<td><code>app_secret</code></td>
+<td>string</td>
+<td style="text-align: right;">Yes</td>
+<td>App secret with <code>sk_</code> prefix</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>string</td>
+<td style="text-align: right;">Yes</td>
+<td>Comma-separated scopes, see 3.2</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{
+  &quot;grant_type&quot;: &quot;CLIENT_CREDENTIALS&quot;,
+  &quot;app_id&quot;: &quot;app_xxxxxxxxxxxx&quot;,
+  &quot;app_secret&quot;: &quot;sk_xxxxxxxxxxxx&quot;,
+  &quot;scope&quot;: &quot;read:media,write:media,read:business:templates,write:business:messages,read:business:messages&quot;
+}
+</code></pre>
+<p>Success response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;access_token&quot;: &quot;&lt;access-token&gt;&quot;,
+    &quot;refresh_token&quot;: &quot;&lt;refresh-token&gt;&quot;,
+    &quot;token_type&quot;: &quot;Bearer&quot;,
+    &quot;expires_in&quot;: 3600
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>access_token</code></td>
+<td>Access token; send as <code>Authorization: Bearer &lt;access_token&gt;</code></td>
+</tr>
+<tr>
+<td><code>refresh_token</code></td>
+<td>Refresh token, used with <code>REFRESH_TOKEN</code> to renew</td>
+</tr>
+<tr>
+<td><code>token_type</code></td>
+<td>Fixed value <code>Bearer</code></td>
+</tr>
+<tr>
+<td><code>expires_in</code></td>
+<td>Lifetime in seconds</td>
+</tr>
+</tbody>
+</table>
+<h3 id="en-32-scope-列表">3.2 Scope List</h3>
+<table>
+<thead>
+<tr>
+<th>scope</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read:media</code></td>
+<td>Read media</td>
+</tr>
+<tr>
+<td><code>write:media</code></td>
+<td>Upload media</td>
+</tr>
+<tr>
+<td><code>read:business:templates</code></td>
+<td>Template list/detail</td>
+</tr>
+<tr>
+<td><code>write:business:messages</code></td>
+<td>Send messages</td>
+</tr>
+<tr>
+<td><code>read:business:messages</code></td>
+<td>Query delivery status</td>
+</tr>
+</tbody>
+</table>
+<p>Requests are limited to the scopes actually authorized for the app; requests with unauthorized scopes are rejected.</p>
+<h3 id="en-33-刷新令牌">3.3 Refresh the Token</h3>
+<pre><code class="language-json">{
+  &quot;grant_type&quot;: &quot;REFRESH_TOKEN&quot;,
+  &quot;app_id&quot;: &quot;app_xxxxxxxxxxxx&quot;,
+  &quot;app_secret&quot;: &quot;sk_xxxxxxxxxxxx&quot;,
+  &quot;refresh_token&quot;: &quot;&lt;refresh-token&gt;&quot;
+}
+</code></pre>
+<p>The response structure is identical to 3.1.</p>
+<h3 id="en-34-业务请求公共头">3.4 Common Headers for Business Requests</h3>
+<p>All requests except the token endpoints must include:</p>
+<pre><code class="language-http">Authorization: Bearer &lt;access-token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+</code></pre>
+<p><code>X-Phiz-App-Id</code> must match the app the token belongs to; a mismatch returns 401/403.</p>
+<h3 id="en-35-令牌管理建议">3.5 Token Management Recommendations</h3>
+<ol>
+<li>Treat a token as nearing expiry 60 seconds before its <code>expires_in</code> and refresh early;</li>
+<li>Under concurrency, keep at most one refresh request in flight per app to avoid concurrent token exchanges;</li>
+<li>When a business request receives HTTP 401: refresh the token and <strong>retry once</strong>; if the refresh fails, discard the <code>refresh_token</code> and fall back to <code>CLIENT_CREDENTIALS</code> to obtain a new token;</li>
+<li>Do not automatically resend message requests (message sending) on 5xx/429 to prevent duplicate deliveries; idempotency relies on <code>request_id</code> (see <a href="#en-96-webhook-处理与重试">9.6</a>).</li>
+</ol>
+<h2 id="en-4-统一响应信封">4. Unified Response Envelope</h2>
+<p>All JSON business endpoints use this response structure:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: {} }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP 2xx with <code>code=200</code></td>
+<td>Read <code>data</code></td>
+</tr>
+<tr>
+<td>HTTP 401</td>
+<td>Refresh the token and retry once</td>
+</tr>
+<tr>
+<td>HTTP 400/403/409</td>
+<td>Read <code>msg</code> and the error code; treat as a parameter or permission error</td>
+</tr>
+<tr>
+<td>HTTP 413</td>
+<td>File exceeds the size limit</td>
+</tr>
+<tr>
+<td>HTTP 429</td>
+<td>Back off per the <code>Retry-After</code> header</td>
+</tr>
+<tr>
+<td>HTTP 5xx or non-JSON</td>
+<td>Treat the platform as temporarily unavailable; <strong>do not automatically resend messages</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The media retrieval endpoint is an exception: it may return either a JSON envelope or raw binary; distinguish by <code>Content-Type</code> (see <a href="#en-55-获取媒体">5.5</a>).</p>
+<h2 id="en-5-媒体接口">5. Media API</h2>
+<h3 id="en-51-文件类型与大小限制">5.1 File Types and Size Limits</h3>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>Extensions</th>
+<th style="text-align: right;">Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image</code></td>
+<td>jpg/jpeg/png/gif/bmp/webp</td>
+<td style="text-align: right;">5 MiB</td>
+</tr>
+<tr>
+<td><code>audio</code></td>
+<td>mp3/m4a/aac/ogg/wav/amr</td>
+<td style="text-align: right;">16 MiB</td>
+</tr>
+<tr>
+<td><code>video</code></td>
+<td>mp4/mov/m4v/webm/3gp</td>
+<td style="text-align: right;">16 MiB</td>
+</tr>
+<tr>
+<td><code>document</code></td>
+<td>Any other extension, or none</td>
+<td style="text-align: right;">100 MiB</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Files ≤16 MiB use <a href="#en-52-单步上传">5.2 single-step upload</a>; files over 16 MiB use <a href="#en-53-分片上传">5.3 multipart upload</a>.</p>
+</blockquote>
+<h3 id="en-52-单步上传">5.2 Single-Step Upload</h3>
+<pre><code class="language-http">POST /api/v1.0/common/media
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+Content-Type: multipart/form-data
+</code></pre>
+<p>Form fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th style="text-align: right;">Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td style="text-align: right;">Yes</td>
+<td><code>image</code> / <code>video</code> / <code>audio</code> / <code>document</code></td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>binary</td>
+<td style="text-align: right;">Yes</td>
+<td>File content</td>
+</tr>
+</tbody>
+</table>
+<p>Success response:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;id&quot;: &quot;media_123&quot; } }
+</code></pre>
+<p><code>data.id</code> is the media ID, used in fields such as <code>image.id</code> when sending media messages.</p>
+<h3 id="en-53-分片上传">5.3 Multipart Upload</h3>
+<p>Three steps: create a session → upload each part → complete. Part size is <strong>5 MiB</strong>, numbered from <strong>1</strong>.</p>
+<p><strong>① Create a session</strong></p>
+<pre><code class="language-http">POST /api/v1.0/common/media/sessions
+Content-Type: application/json
+</code></pre>
+<pre><code class="language-json">{
+  &quot;media_type&quot;: &quot;document&quot;,
+  &quot;filename&quot;: &quot;large.zip&quot;,
+  &quot;size&quot;: 73400320,
+  &quot;sha256&quot;: &quot;&lt;file sha256, 64 lowercase hex chars, optional&gt;&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th style="text-align: right;">Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>media_type</code></td>
+<td style="text-align: right;">Yes</td>
+<td>Same as <code>type</code> in 5.1</td>
+</tr>
+<tr>
+<td><code>filename</code></td>
+<td style="text-align: right;">Yes</td>
+<td>File name</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td style="text-align: right;">Yes</td>
+<td>File size in bytes</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td style="text-align: right;">No</td>
+<td>File digest; the platform deduplicates on it — <strong>when an existing file matches, the media_id is returned directly with no upload needed</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;session_id&quot;: &quot;session_123&quot;,
+    &quot;deduplicated&quot;: false,
+    &quot;media_id&quot;: null
+  }
+}
+</code></pre>
+<p>When <code>deduplicated=true</code> and a <code>media_id</code> is returned, skip the remaining two steps and use that <code>media_id</code> directly.</p>
+<p><strong>② Upload parts</strong></p>
+<pre><code class="language-http">POST /api/v1.0/common/media/{sessionId}/parts/{partNumber}
+Content-Type: application/octet-stream
+</code></pre>
+<p>The request body is the binary content of that part (part n = bytes <code>[(n-1)×5MiB, n×5MiB)</code> of the file).</p>
+<p>Response:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;part_number&quot;: 1, &quot;etag&quot;: &quot;&lt;etag&gt;&quot; } }
+</code></pre>
+<p>Record each part's <code>etag</code> and submit them on completion. If the response omits <code>part_number</code>, record it by the requested part number.</p>
+<p><strong>③ Complete the upload</strong></p>
+<pre><code class="language-http">PATCH /api/v1.0/common/media/sessions/{sessionId}
+Content-Type: application/json
+</code></pre>
+<pre><code class="language-json">{
+  &quot;parts&quot;: [
+    { &quot;partNumber&quot;: 1, &quot;etag&quot;: &quot;etag-1&quot; },
+    { &quot;partNumber&quot;: 2, &quot;etag&quot;: &quot;etag-2&quot; }
+  ]
+}
+</code></pre>
+<p>Success response:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;id&quot;: &quot;&lt;media_id&gt;&quot; } }
+</code></pre>
+<p><code>data.id</code> is the media ID (currently equal to the session ID) and can be referenced directly in message sends.</p>
+<blockquote>
+<p>If a multipart upload fails, you currently must create a new session and re-upload everything; resubmitting <code>complete</code> with the same part list should not create multiple media objects.</p>
+</blockquote>
+<h3 id="en-54-media_id-与去重">5.4 media_id and Deduplication</h3>
+<p>Both single-step and multipart upload deduplicate by file sha256: uploading a file with identical content returns the ID of the media already stored on the platform. The same <code>media_id</code> can be used to send messages to multiple recipients without re-uploading.</p>
+<h3 id="en-55-获取媒体">5.5 Get Media</h3>
+<pre><code class="language-http">GET /api/v1.0/common/media/{mediaId}
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+</code></pre>
+<p>Two response shapes, distinguished by <code>Content-Type</code>:</p>
+<ol>
+<li>JSON metadata:</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;media_123&quot;,
+    &quot;url&quot;: &quot;https://&lt;oss-host&gt;/...?&lt;signature-params&gt;&quot;,
+    &quot;mime_type&quot;: &quot;image/png&quot;,
+    &quot;file_size&quot;: 1024
+  }
+}
+</code></pre>
+<ol start="2">
+<li>The file binary returned directly.</li>
+</ol>
+<p><code>data.url</code> is a <strong>time-limited signed URL (valid for about 5 minutes)</strong>; once it expires, call this endpoint again for a new one. Media received in messages is also fetched by <code>id</code> through this endpoint.</p>
+<h2 id="en-6-消息发送">6. Sending Messages</h2>
+<pre><code class="language-http">POST /api/v1.0/openapi/business/messages
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+Content-Type: application/json
+</code></pre>
+<h3 id="en-61-公共字段">6.1 Common Fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th style="text-align: right;">Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request_id</code></td>
+<td>string</td>
+<td style="text-align: right;">Yes</td>
+<td>Idempotency key, generated by the caller (UUID recommended). Retries of the same request must reuse the original <code>request_id</code> and request body</td>
+</tr>
+<tr>
+<td><code>to_type</code></td>
+<td>enum</td>
+<td style="text-align: right;">Yes</td>
+<td><code>phone</code> / <code>open_id</code>. Examples use <code>phone</code> throughout. Supported public identities depend on the actual Gateway configuration</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>string</td>
+<td style="text-align: right;">Yes</td>
+<td>For <code>phone</code>, use E.164 (e.g. <code>+5511999999999</code>); <code>open_id</code> is prefixed with <code>pz_</code> (e.g. <code>pz_xxdas2342342</code>)</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>enum</td>
+<td style="text-align: right;">Yes</td>
+<td><code>text</code> / <code>image</code> / <code>video</code> / <code>audio</code> / <code>document</code> / <code>template</code></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td style="text-align: right;">Yes</td>
+<td>Message category: <code>USER_REPLY</code> (24-hour window), <code>UTILITY</code> (requires user opt-in). <strong>Template messages must match the template's own category</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="en-62-文本消息">6.2 Text Messages</h3>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;9e4b5f8e-0b5f-4f48-9c4a-a8f7a9e4d0f1&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+5511999999999&quot;,
+  &quot;type&quot;: &quot;text&quot;,
+  &quot;category&quot;: &quot;USER_REPLY&quot;,
+  &quot;text&quot;: { &quot;body&quot;: &quot;Hello, I'm here to help you.&quot; }
+}
+</code></pre>
+<h3 id="en-63-图片消息">6.3 Image Messages</h3>
+<p>Each <code>type=image</code> message sends one image. <code>image.id</code> is required; set it to the <code>data.id</code> returned by the media upload endpoint in Section 5.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+5511999999999&quot;,
+  &quot;type&quot;: &quot;image&quot;,
+  &quot;category&quot;: &quot;USER_REPLY&quot;,
+  &quot;image&quot;: { &quot;id&quot;: &quot;media_123&quot;, &quot;caption&quot;: &quot;This is the order screenshot&quot; }
+}
+</code></pre>
+<h3 id="en-64-音频和文档消息">6.4 Audio and Document Messages</h3>
+<blockquote>
+<p>The Business service currently returns <code>MESSAGE_PROTOCOL_UNSUPPORTED</code> for downstream <code>type=video</code>. See Section 9.3 for inbound video callbacks.</p>
+</blockquote>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;document&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;document&quot;: { &quot;id&quot;: &quot;media_456&quot;, &quot;filename&quot;: &quot;invoice.pdf&quot;, &quot;caption&quot;: &quot;Your invoice&quot; }
+}
+</code></pre>
+<p>Media object fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Applies to</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>image</code>, <code>audio</code>, <code>document</code></td>
+<td>Required; set to the <code>data.id</code> returned by the media upload endpoint</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td>image/document</td>
+<td>Optional caption; not used for audio</td>
+</tr>
+<tr>
+<td><code>filename</code></td>
+<td>document</td>
+<td>File name</td>
+</tr>
+</tbody>
+</table>
+<h3 id="en-65-模板消息">6.5 Template Messages</h3>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+5511999999999&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;order_status&quot;,
+    &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+    &quot;components&quot;: [
+      {
+        &quot;type&quot;: &quot;body&quot;,
+        &quot;parameters&quot;: [
+          { &quot;type&quot;: &quot;text&quot;, &quot;parameter_name&quot;: &quot;order_id&quot;, &quot;text&quot;: &quot;A10001&quot; }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p>Rules:</p>
+<ul>
+<li><code>template.code</code> + <code>language.code</code> locate the template (look it up first via <a href="#en-8-消息模板">Section 8</a>);</li>
+<li><code>components[].type</code> is typically <code>body</code> (body text) or <code>header</code> (header, may contain an image);</li>
+<li>For <code>parameters[]</code>, the <code>parameter_name</code>, type, required flag, and length limits follow the declarations returned in the template detail; missing or over-length values are rejected;</li>
+<li><code>category</code> must match the template's approved category.</li>
+</ul>
+<h3 id="en-66-成功响应">6.6 Success Response</h3>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;message_id&quot;: &quot;80001&quot; } }
+</code></pre>
+<p><code>message_id</code> correlates Webhook status events and status queries. <strong>This response only indicates the platform accepted the request</strong>; delivery/read/failure outcomes are determined by <code>business.message.result</code> events (or the query in Section 7).</p>
+<h2 id="en-7-发送状态查询">7. Delivery Status Query</h2>
+<p>Query each recipient's status by message ID (as compensation for lost Webhooks):</p>
+<pre><code class="language-http">GET /api/v1.0/openapi/business/messages/{messageId}/status
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+</code></pre>
+<p>Response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;message_id&quot;: &quot;80001&quot;,
+    &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+    &quot;statuses&quot;: [
+      {
+        &quot;id&quot;: &quot;80001&quot;,
+        &quot;status&quot;: &quot;delivered&quot;,
+        &quot;timestamp&quot;: &quot;1795230000&quot;,
+        &quot;errors&quot;: []
+      }
+    ],
+    &quot;next_cursor&quot;: null
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>statuses[].id</code></td>
+<td>Same as the send endpoint's <code>message_id</code></td>
+</tr>
+<tr>
+<td><code>statuses[].status</code></td>
+<td><code>pending</code> / <code>sent</code> / <code>delivered</code> / <code>read</code> / <code>failed</code></td>
+</tr>
+<tr>
+<td><code>statuses[].timestamp</code></td>
+<td>Unix seconds</td>
+</tr>
+<tr>
+<td><code>statuses[].errors[]</code></td>
+<td><code>code</code> and <code>title</code> on failure</td>
+</tr>
+<tr>
+<td><code>next_cursor</code></td>
+<td>Pagination cursor; empty/<code>null</code> means the last page</td>
+</tr>
+</tbody>
+</table>
+<h2 id="en-8-消息模板">8. Message Templates</h2>
+<h3 id="en-81-模板列表">8.1 Template List</h3>
+<pre><code class="language-http">GET /api/v1.0/openapi/business/message-templates?language=zh-CN&amp;pageSize=20&amp;cursor=&lt;cursor&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: right;">Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>language</code></td>
+<td style="text-align: right;">No</td>
+<td>Language code (<code>zh-CN</code> / <code>en-US</code> / <code>pt-PT</code>, hyphenated format)</td>
+</tr>
+<tr>
+<td><code>pageSize</code></td>
+<td style="text-align: right;">No</td>
+<td>Page size</td>
+</tr>
+<tr>
+<td><code>cursor</code></td>
+<td style="text-align: right;">No</td>
+<td>Pagination cursor; omit on the first page</td>
+</tr>
+</tbody>
+</table>
+<p>Response (currently exposed fields are <code>items</code> and <code>nextCursor</code>):</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;code&quot;: &quot;order_status&quot;,
+        &quot;name&quot;: &quot;Order Status&quot;,
+        &quot;category&quot;: &quot;UTILITY&quot;,
+        &quot;version&quot;: 3,
+        &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+        &quot;components&quot;: []
+      }
+    ],
+    &quot;nextCursor&quot;: &quot;&quot;
+  }
+}
+</code></pre>
+<h3 id="en-82-模板详情">8.2 Template Detail</h3>
+<pre><code class="language-http">GET /api/v1.0/openapi/business/message-templates/{code}?language=zh-CN
+</code></pre>
+<p>Structure of <code>components</code> in the response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;order_status&quot;,
+  &quot;name&quot;: &quot;Order Status&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;version&quot;: 3,
+  &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+  &quot;components&quot;: [
+    {
+      &quot;type&quot;: &quot;body&quot;,
+      &quot;elements&quot;: [ { &quot;type&quot;: &quot;TEXT&quot;, &quot;text&quot;: &quot;Order {{order_id}} has shipped&quot; } ],
+      &quot;parameters&quot;: [
+        {
+          &quot;parameter_name&quot;: &quot;order_id&quot;,
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;valueType&quot;: &quot;STRING&quot;,
+          &quot;required&quot;: true,
+          &quot;maxLength&quot;: 64
+        }
+      ]
+    },
+    {
+      &quot;type&quot;: &quot;buttons&quot;,
+      &quot;buttons&quot;: [ { &quot;id&quot;: &quot;btn_1&quot;, &quot;type&quot;: &quot;QuickReply&quot;, &quot;label&quot;: &quot;Track order&quot;, &quot;text&quot;: &quot;Please help me track my order&quot;, &quot;options&quot;: [] } ],
+      &quot;parameters&quot;: []
+    }
+  ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>header</code></td>
+<td>Header; <code>elements</code> can be text or <code>IMAGE</code> (<code>mediaId</code> points to an uploaded image)</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>Body text; <code>{{parameter_name}}</code> is a variable placeholder, filled per the <code>parameters</code> declaration</td>
+</tr>
+<tr>
+<td><code>footer</code></td>
+<td>Footer text</td>
+</tr>
+<tr>
+<td><code>buttons</code></td>
+<td>Template button group</td>
+</tr>
+</tbody>
+</table>
+<p><code>parameters[]</code> declare variable constraints (<code>parameter_name</code>/<code>type</code>/<code>required</code>/<code>maxLength</code>/<code>allowedValues</code>); arguments sent with a template message must satisfy the declarations.</p>
+<h3 id="en-83-模板布局与消息类型">8.3 Template Layouts and Message Types</h3>
+<p>The <code>components</code> in a template detail are the template's fixed layout. Send requests carry only the template code, language, and variable values — button labels, list rows, template category, or the template definition are not resubmitted. The current implementation supports the following layout combinations.</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Content</th>
+<th>Variable parameters at send time</th>
+<th>Current rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>header</code></td>
+<td>One or more text or media elements</td>
+<td><code>text</code>, <code>image</code>, <code>video</code>, <code>document</code></td>
+<td>Set the media object's <code>id</code> to the <code>data.id</code> returned by the upload endpoint</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>One or more text/media elements</td>
+<td>Pass values per the template declaration</td>
+<td>Text variables match by exact name; unknown, missing, or duplicate parameters are rejected</td>
+</tr>
+<tr>
+<td><code>footer</code></td>
+<td>Fixed text or media</td>
+<td>Media parameters declared by the template</td>
+<td>Text is fixed</td>
+</tr>
+<tr>
+<td><code>buttons</code></td>
+<td>QuickReply, Link, Submit</td>
+<td>Dynamic button parameters are not accepted currently</td>
+<td>Labels, action IDs, targets, and options come from the template snapshot</td>
+</tr>
+</tbody>
+</table>
+<p>Example text template detail.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;body&quot;,
+  &quot;elements&quot;: [
+    { &quot;type&quot;: &quot;TEXT&quot;, &quot;text&quot;: &quot;Order {{order_no}} has shipped&quot; }
+  ],
+  &quot;parameters&quot;: [
+    {
+      &quot;parameter_name&quot;: &quot;order_no&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;valueType&quot;: &quot;STRING&quot;,
+      &quot;required&quot;: true,
+      &quot;maxLength&quot;: 32
+    }
+  ]
+}
+</code></pre>
+<p>Example media template detail.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;header&quot;,
+  &quot;elements&quot;: [
+    { &quot;type&quot;: &quot;DOCUMENT&quot;, &quot;mediaVariable&quot;: &quot;billing_document&quot; }
+  ],
+  &quot;parameters&quot;: [
+    {
+      &quot;parameter_name&quot;: &quot;billing_document&quot;,
+      &quot;type&quot;: &quot;document&quot;,
+      &quot;valueType&quot;: &quot;MEDIA_REF&quot;,
+      &quot;required&quot;: true
+    }
+  ]
+}
+</code></pre>
+<p><code>parameters[].type</code> currently uses <code>text</code>, <code>image</code>, <code>video</code>, and <code>document</code>. Media parameters use an object named after the type; set <code>id</code> to the <code>data.id</code> returned by the media upload endpoint in Section 5.</p>
+<h3 id="en-84-图文模板">8.4 Rich Text Templates</h3>
+<p>A rich text message consists of <code>header</code> media, <code>body</code> text, and an optional <code>footer</code>. Only fill in the variables defined by the template when sending.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_image_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+8613800000000&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;order_image_notice&quot;,
+    &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+    &quot;components&quot;: [
+      {
+        &quot;type&quot;: &quot;header&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;type&quot;: &quot;image&quot;,
+            &quot;parameter_name&quot;: &quot;cover&quot;,
+            &quot;image&quot;: { &quot;id&quot;: &quot;media_image_001&quot; }
+          }
+        ]
+      },
+      {
+        &quot;type&quot;: &quot;body&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;type&quot;: &quot;text&quot;,
+            &quot;parameter_name&quot;: &quot;order_no&quot;,
+            &quot;text&quot;: &quot;A10001&quot;
+          }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p><code>parameter_name</code> must match the declaration in the template detail.</p>
+<h3 id="en-85-带按钮回复的模板">8.5 Templates with Reply Buttons</h3>
+<p>First query the template detail, find the <code>type=buttons</code> component in <code>components</code>, and check each <code>buttons[].type</code> inside it. This value is fixed by the template definition. When calling the send endpoint, set the top-level <code>type</code> to <code>template</code>, set <code>template.code</code> to the code of a template containing the button types you need, and set <code>template.language.code</code> to the template language. In <code>template.components</code>, fill in only template variables such as body text and media. For fixed templates, <code>components</code> can be omitted.</p>
+<table>
+<thead>
+<tr>
+<th>Integration scenario</th>
+<th><code>buttons[].type</code> in the template detail</th>
+<th>Button fields in the template</th>
+<th>How to handle user clicks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User replies with a fixed phrase</td>
+<td><code>QuickReply</code></td>
+<td><code>id</code> is the button identifier, <code>label</code> is the UI text, <code>text</code> is the text actually sent</td>
+<td>You receive <code>type=text</code>; read the user's reply from <code>text.body</code></td>
+</tr>
+<tr>
+<td>Backend performs an action by button identifier</td>
+<td><code>Submit</code></td>
+<td><code>id</code> is the action identifier, <code>label</code> is the UI text</td>
+<td>You receive <code>type=button</code>; use <code>button.action_id</code> to determine the action and <code>context.id</code> to correlate the original downstream message</td>
+</tr>
+<tr>
+<td>User selects an option</td>
+<td><code>Submit</code></td>
+<td>Configure each option's <code>id</code> and <code>label</code> in <code>options</code></td>
+<td>Read the option ID per Section 9.4. See Section 8.6 for a list template example</td>
+</tr>
+<tr>
+<td>Open a web page</td>
+<td><code>Link</code></td>
+<td><code>id</code> is the button identifier, <code>label</code> is the UI text, <code>url</code> is the address configured in the template</td>
+<td>Opens the web page</td>
+</tr>
+</tbody>
+</table>
+<p>The template detail snippet below shows the fields of all three button types in one template. Its fixed body text and buttons are sent with the template.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;buttons&quot;,
+  &quot;title&quot;: &quot;Order Processing&quot;,
+  &quot;description&quot;: &quot;Choose an action&quot;,
+  &quot;buttons&quot;: [
+    {
+      &quot;id&quot;: &quot;ask_delivery&quot;,
+      &quot;type&quot;: &quot;QuickReply&quot;,
+      &quot;label&quot;: &quot;Ask about delivery&quot;,
+      &quot;text&quot;: &quot;Please help me check my delivery status&quot;
+    },
+    {
+      &quot;id&quot;: &quot;confirm_receipt&quot;,
+      &quot;type&quot;: &quot;Submit&quot;,
+      &quot;label&quot;: &quot;Confirm receipt&quot;,
+      &quot;options&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;open_detail&quot;,
+      &quot;type&quot;: &quot;Link&quot;,
+      &quot;label&quot;: &quot;View details&quot;,
+      &quot;url&quot;: &quot;https://example.com/orders/A10001&quot;
+    }
+  ],
+  &quot;parameters&quot;: []
+}
+</code></pre>
+<p>Action <code>id</code> values must be unique within a template.</p>
+<p>When using the example template <code>order_actions</code>, the send request is as follows. The server attaches the configured buttons based on the template code.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_order_actions_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;order_actions&quot;,
+    &quot;language&quot;: {
+      &quot;code&quot;: &quot;zh-CN&quot;
+    }
+  }
+}
+</code></pre>
+<h3 id="en-86-list-选择回复">8.6 List Selection Replies</h3>
+<p>The current implementation models list selection as a <code>Submit</code> action with <code>options</code> inside <code>buttons</code>, not as a separate <code>list</code> field in send requests. Lists support single selection only.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;buttons&quot;,
+  &quot;title&quot;: &quot;Select an invoice&quot;,
+  &quot;description&quot;: &quot;Choose the month to download&quot;,
+  &quot;buttons&quot;: [
+    {
+      &quot;id&quot;: &quot;select_bill&quot;,
+      &quot;type&quot;: &quot;Submit&quot;,
+      &quot;label&quot;: &quot;Select month&quot;,
+      &quot;options&quot;: [
+        { &quot;id&quot;: &quot;2026-10&quot;, &quot;label&quot;: &quot;October 2026&quot; },
+        { &quot;id&quot;: &quot;2026-11&quot;, &quot;label&quot;: &quot;November 2026&quot; }
+      ]
+    }
+  ],
+  &quot;parameters&quot;: []
+}
+</code></pre>
+<p>List options live in the template definition. When multiple options are configured, the user submits one option at a time. See 9.4 for the different callback shapes.</p>
+<p>The send example uses a template with fixed body text and actions, omitting <code>components</code>.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_bill_selection_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;bill_selection&quot;,
+    &quot;language&quot;: {
+      &quot;code&quot;: &quot;zh-CN&quot;
+    }
+  }
+}
+</code></pre>
+<h3 id="en-87-带文件回复的账单模板">8.7 Invoice Templates with File Replies</h3>
+<p>Invoice templates can place a <code>Document</code> media variable in the <code>header</code>, and the invoice description or number in the body. Upload the invoice file first, then set <code>document.id</code> to the response <code>data.id</code>.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_bill_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;monthly_bill&quot;,
+    &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+    &quot;components&quot;: [
+      {
+        &quot;type&quot;: &quot;header&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;type&quot;: &quot;document&quot;,
+            &quot;parameter_name&quot;: &quot;bill_file&quot;,
+            &quot;document&quot;: {
+              &quot;id&quot;: &quot;media_bill_2026_11&quot;,
+              &quot;filename&quot;: &quot;2026-11-bill.pdf&quot;
+            }
+          }
+        ]
+      },
+      {
+        &quot;type&quot;: &quot;body&quot;,
+        &quot;parameters&quot;: [
+          { &quot;type&quot;: &quot;text&quot;, &quot;parameter_name&quot;: &quot;bill_month&quot;, &quot;text&quot;: &quot;2026-11&quot; }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p>The description text for a template invoice goes in a body variable. <code>document.filename</code> is optional.</p>
+<h2 id="en-9-webhook-事件回调">9. Webhook Event Callbacks</h2>
+<p>The Open Platform event service sends HTTP POSTs to the URL configured by the merchant. The final merchant callback is a four-level structure generated by the packager: the root object is fixed as <code>object=phizapp_business_account</code>, which contains <code>entry[]</code>, then <code>changes[]</code>, then <code>value</code>. Distinguish <code>business.message.received</code> from <code>business.message.result</code> by <code>entry[].changes[].change_type</code>, and read the business data from <code>value</code>. <code>value.messaging_product</code> is fixed as <code>phizapp</code>.</p>
+<h3 id="en-91-回调验证与签名">9.1 Callback Verification and Signature</h3>
+<p>Before enabling the callback, the platform sends <code>hub.mode=subscribe</code>, <code>hub.verify_token</code>, and <code>hub.challenge</code> via a GET request. After verifying the token, respond with HTTP 200 and echo the challenge verbatim in the response body.</p>
+<p>POST requests use <code>X-Phiz-App-Id</code> to identify the app, <code>X-Phiz-Delivery-Id</code> to identify the delivery, and <code>X-Phiz-Key-Version</code> to identify the signing key version. The signature input is the <code>X-Phiz-Timestamp</code> Unix-seconds string, a period, and the raw request body bytes concatenated. Compute HMAC-SHA256 with the app's signing secret and compare it against <code>X-Phiz-Signature-256</code>. The signature format is <code>sha256=</code> followed by 64 lowercase hex characters.</p>
+<h3 id="en-92-用户消息公共结构">9.2 Common Structure of User Messages</h3>
+<p><code>entry[].id</code> is the Business Account number; the owning app comes from the <code>X-Phiz-App-Id</code> request header. The platform maps <code>messages[].from</code> and <code>contacts[].open_id</code> to the same user's public identity within the app. Each inbound event for the current Business Account contains one message. The message <code>id</code> is the ID of this upstream message, and <code>timestamp</code> is the Unix-seconds string of the source event. <code>context.id</code> points to the originating message in reply and interaction scenarios. When ordered delivery is enabled, <code>value</code> also carries <code>message_seq</code> and <code>event_id</code>.</p>
+<pre><code class="language-json">{
+  &quot;object&quot;: &quot;phizapp_business_account&quot;,
+  &quot;entry&quot;: [
+    {
+      &quot;id&quot;: &quot;BA001&quot;,
+      &quot;changes&quot;: [
+        {
+          &quot;change_type&quot;: &quot;business.message.received&quot;,
+          &quot;value&quot;: {
+            &quot;messaging_product&quot;: &quot;phizapp&quot;,
+            &quot;metadata&quot;: {
+              &quot;business_no&quot;: &quot;BA001&quot;
+            },
+            &quot;contacts&quot;: [
+              {
+                &quot;open_id&quot;: &quot;ou_customer_001&quot;
+              }
+            ],
+            &quot;messages&quot;: [
+              {
+                &quot;from&quot;: &quot;ou_customer_001&quot;,
+                &quot;id&quot;: &quot;90001&quot;,
+                &quot;timestamp&quot;: &quot;1792713600&quot;,
+                &quot;type&quot;: &quot;text&quot;,
+                &quot;text&quot;: {
+                  &quot;body&quot;: &quot;Hello&quot;
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<h3 id="en-93-按消息类型读取-messages">9.3 Reading messages by Message Type</h3>
+<p>Read each message from <code>value.messages[]</code> and pick the content field matching its <code>type</code>. The examples below show the content fragment of a single message; for common fields see 9.2.</p>
+<h4 id="en-931-文本">9.3.1 Text</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;text&quot;,
+  &quot;text&quot;: { &quot;body&quot;: &quot;Please check order A10001&quot; }
+}
+</code></pre>
+<p><code>text.body</code> is the text the user actually sent. Replies carry an additional <code>context.id</code> whose value is the Business <code>message_id</code> of the quoted message.</p>
+<h4 id="en-932-图片">9.3.2 Image</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;image&quot;,
+  &quot;image&quot;: [
+    { &quot;id&quot;: &quot;media_image_001&quot; },
+    { &quot;id&quot;: &quot;media_image_002&quot; }
+  ],
+  &quot;caption&quot;: [ &quot;Payment proof&quot; ]
+}
+</code></pre>
+<p><code>image</code> is an array of resource references ordered as in the original message; a single image also uses an array. <code>caption</code> is a message-level array that keeps at most one non-empty caption. Historical single-image data may be a single object; integrations should support both legacy shapes (object and array).</p>
+<h4 id="en-933-视频">9.3.3 Video</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;video&quot;,
+  &quot;video&quot;: {
+    &quot;id&quot;: &quot;media_video_001&quot;,
+    &quot;caption&quot;: &quot;Demo video&quot;
+  }
+}
+</code></pre>
+<p>The video object uses <code>id</code> and may carry a <code>caption</code>. Events do not return a download URL.</p>
+<h4 id="en-934-音频">9.3.4 Audio</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;audio&quot;,
+  &quot;audio&quot;: { &quot;id&quot;: &quot;media_audio_001&quot; }
+}
+</code></pre>
+<p>The audio object uses only <code>id</code>. Business normalizes voice content from the protocol into <code>audio</code>, without a <code>caption</code>.</p>
+<h4 id="en-935-文档或账单文件">9.3.5 Document or Invoice File</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;document&quot;,
+  &quot;document&quot;: {
+    &quot;id&quot;: &quot;media_bill_2026_11&quot;,
+    &quot;filename&quot;: &quot;2026-11-bill.pdf&quot;,
+    &quot;caption&quot;: &quot;November invoice&quot;
+  }
+}
+</code></pre>
+<p>The document object uses <code>id</code>; <code>filename</code> and <code>caption</code> are returned when present in the original message. Exchange the media ID for a download URL via the media endpoint; the event itself carries no URL or file content.</p>
+<h3 id="en-94-按钮和列表选择事件">9.4 Button and List Selection Events</h3>
+<p>Interaction events still belong to <code>business.message.received</code> and are routed by <code>messages[].type</code>.</p>
+<p><strong>Single-option button reply</strong></p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;interactive&quot;,
+  &quot;interactive&quot;: {
+    &quot;type&quot;: &quot;button_reply&quot;,
+    &quot;button_reply&quot;: {
+      &quot;id&quot;: &quot;confirmed&quot;,
+      &quot;title&quot;: &quot;Confirm receipt&quot;
+    }
+  },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80001&quot; }
+}
+</code></pre>
+<p><strong>List single-select reply</strong></p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;interactive&quot;,
+  &quot;interactive&quot;: {
+    &quot;type&quot;: &quot;list_reply&quot;,
+    &quot;list_reply&quot;: {
+      &quot;id&quot;: &quot;2026-11&quot;,
+      &quot;title&quot;: &quot;November 2026&quot;
+    }
+  },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80002&quot; }
+}
+</code></pre>
+<p>Submit buttons with structured option information are routed by the number of options. With one configured option it is a <code>button_reply</code>; with multiple configured options and one selected it is a <code>list_reply</code>. In the callback, <code>id</code> is the option ID and <code>title</code> is the option title. <code>list_reply.description</code> is returned when the source information includes it. <code>context.id</code> can correlate the original downstream message.</p>
+<p><strong>Direct Submit and Submit with action identifier only</strong></p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;button&quot;,
+  &quot;button&quot;: { &quot;action_id&quot;: &quot;confirm_receipt&quot;, &quot;text&quot;: &quot;Confirm receipt&quot; },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80001&quot; }
+}
+</code></pre>
+<p>When the client submits without structured reply information, <code>button</code> carries only <code>action_id</code>, plus <code>selected_option_ids</code> when options exist — at most one ID.</p>
+<p><strong>Template QuickReply</strong></p>
+<p>In the newer PB protocol, clicks on a template <code>QuickReply</code> are projected as a new plain text upstream message whose body is the template button's fixed <code>text</code>. Historical events may show the following action structure.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;button&quot;,
+  &quot;button&quot;: {
+    &quot;payload&quot;: &quot;contact_support&quot;,
+    &quot;text&quot;: &quot;Contact support&quot;
+  },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80003&quot; }
+}
+</code></pre>
+<h3 id="en-95-下行状态事件">9.5 Downstream Status Events</h3>
+<p>When <code>change_type=business.message.result</code>, read statuses from <code>value.statuses[]</code>. The example below shows the business fields of that <code>value</code>.</p>
+<pre><code class="language-json">{
+  &quot;metadata&quot;: { &quot;business_no&quot;: &quot;BA001&quot; },
+  &quot;statuses&quot;: [
+    {
+      &quot;id&quot;: &quot;80001&quot;,
+      &quot;recipient_id&quot;: &quot;ou_customer_001&quot;,
+      &quot;status&quot;: &quot;delivered&quot;,
+      &quot;timestamp&quot;: &quot;1792713653&quot;
+    }
+  ]
+}
+</code></pre>
+<p><code>status</code> is currently <code>sent</code>, <code>delivered</code>, <code>read</code>, or <code>failed</code>. <code>errors</code> returns only controlled <code>code</code> and <code>title</code> values on failure. Each status event has exactly one <code>statuses</code> element, and its <code>id</code> matches the <code>message_id</code> returned by the send endpoint.</p>
+<p><code>recipient_id</code> is the recipient's public identity within the current app.</p>
+<h3 id="en-96-webhook-处理与重试">9.6 Webhook Handling and Retries</h3>
+<ul>
+<li>Deduplicate by <code>X-Phiz-Delivery-Id</code>. After successfully processing a regular callback, return HTTP 200; keep returning success when a retry of the same delivery arrives.</li>
+<li>Ordered delivery also acknowledges success with HTTP 2xx. Merchants with ordered delivery enabled can read <code>value.message_seq</code>.</li>
+<li>Correlate status events by the <code>message_id</code> returned from sending. Successful states advance <code>sent</code> → <code>delivered</code> → <code>read</code>. <code>failed</code> is the terminal failure state; if a record conflicts with delivered or read, verify with the status query.</li>
+</ul>
+<h2 id="en-10-错误码">10. Error Codes</h2>
+<p>How HTTP statuses map to platform business errors:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">HTTP</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Invalid/expired token</td>
+<td style="text-align: right;">401</td>
+<td>Refresh and retry once</td>
+</tr>
+<tr>
+<td>AppID does not match the token</td>
+<td style="text-align: right;">401/403</td>
+<td>Check <code>X-Phiz-App-Id</code></td>
+</tr>
+<tr>
+<td>Unsupported recipient type</td>
+<td style="text-align: right;">400</td>
+<td>e.g. <code>INVALID_RECIPIENT_TYPE</code>; check <code>to_type</code></td>
+</tr>
+<tr>
+<td>Parameter validation failed</td>
+<td style="text-align: right;">400</td>
+<td>Response <code>msg</code> includes the field and reason</td>
+</tr>
+<tr>
+<td>category does not match the template</td>
+<td style="text-align: right;">400</td>
+<td>The template detail's <code>category</code> is authoritative</td>
+</tr>
+<tr>
+<td>media_id missing/invalid</td>
+<td style="text-align: right;">400/404</td>
+<td>Upload again</td>
+</tr>
+<tr>
+<td>Multipart session expired</td>
+<td style="text-align: right;">409/410</td>
+<td>Create a new session and re-upload everything</td>
+</tr>
+<tr>
+<td>Request idempotency conflict</td>
+<td style="text-align: right;">409</td>
+<td>Retry with the original request body. Whether mismatched payloads are always rejected is pending Gateway integration testing</td>
+</tr>
+<tr>
+<td>Rate limited</td>
+<td style="text-align: right;">429</td>
+<td>Back off per the <code>Retry-After</code> header</td>
+</tr>
+<tr>
+<td>File exceeds the limit</td>
+<td style="text-align: right;">413</td>
+<td>Compare against the limits in 5.1</td>
+</tr>
+<tr>
+<td>Webhook signature failure/timestamp outside the window</td>
+<td style="text-align: right;">401</td>
+<td>Check the signature rules in 9.1</td>
+</tr>
+</tbody>
+</table>
+<p>Error responses remain JSON (<code>code</code> is not 200; <code>msg</code> is a human-readable error).</p>
+<h2 id="en-11-联调检查单">11. Integration Testing Checklist</h2>
+<p>Verify in order; go live once everything passes:</p>
+<ol>
+<li>Get a token with <code>CLIENT_CREDENTIALS</code>; confirm <code>expires_in</code> and the scopes take effect;</li>
+<li>Send a text message; record the <code>request_id</code> and <code>message_id</code>;</li>
+<li>Resend the same <code>request_id</code> (same request body) → the same <code>message_id</code> is returned; mismatched-payload conflict behavior must be confirmed during Gateway integration testing;</li>
+<li>Single-step upload an image; set <code>image.id</code> to the response <code>data.id</code> and send.</li>
+<li>Complete a multipart upload for a file larger than 16 MiB; set <code>document.id</code> to the <code>data.id</code> from the completion response and send.</li>
+<li>Upload the same file twice; confirm sha256 deduplication returns the same <code>media_id</code>;</li>
+<li>GET media metadata; confirm the <code>url</code> downloads and expires after about 5 minutes, then is re-fetched;</li>
+<li>Template list pagination → detail → send a template message (variables satisfy the <code>parameters</code> declaration; category matches);</li>
+<li>Webhook GET verification (challenge echo);</li>
+<li>Webhook POST signature (hmac/timestamp/duplicate-delivery deduplication);</li>
+<li>Receive a <code>business.message.received</code> event; download the inbound image by its media <code>id</code>;</li>
+<li>Receive all four <code>business.message.result</code> statuses; verify <code>id</code> correlation and status-level merging;</li>
+<li>401 → refresh the token → retry succeeds; refresh token invalid → fall back to <code>CLIENT_CREDENTIALS</code>.</li>
+</ol>
+<h2 id="en-安全约定">Security Conventions</h2>
+<ul>
+<li>Keep the <code>app_secret</code>, Webhook signing secret, and verify token secure on the merchant side; never expose them in client code, Git repositories, or logs;</li>
+<li>For direct browser connections, note: <code>app_secret</code> is a secret and is <strong>not recommended</strong> for pure front-end use; a server-side proxy should exchange it for tokens;</li>
+<li>Never log tokens, signature source material, or full message bodies.</li>
+</ul>
+</main>
+</div>
+</div><div class="langblk" id="blk-pt" lang="pt">
+<div class="layout">
+<aside>
+  <div class="brand"><b>Phiz Open Platform</b><span>API Reference · v1.0 · 2026-12-04</span></div>
+  <nav><ul><li class="top"><a href="#pt-目录">Sumário</a></li><li class="top"><a href="#pt-1-基础信息">1. Informações básicas</a></li><li class="sub"><a href="#pt-11-环境地址">1.1 Endereços dos ambientes</a></li><li class="sub"><a href="#pt-12-通用约定">1.2 Convenções gerais</a></li><li class="sub"><a href="#pt-13-接入前提">1.3 Pré-requisitos de integração</a></li><li class="top"><a href="#pt-2-对接流程总览">2. Visão geral do fluxo de integração</a></li><li class="sub"><a href="#pt-分步说明">Descrição passo a passo</a></li><li class="top"><a href="#pt-3-鉴权获取与刷新令牌">3. Autenticação: obtenção e renovação do Token</a></li><li class="sub"><a href="#pt-31-获取访问令牌">3.1 Obter Token de acesso</a></li><li class="sub"><a href="#pt-32-scope-列表">3.2 Lista de scopes</a></li><li class="sub"><a href="#pt-33-刷新令牌">3.3 Renovar Token</a></li><li class="sub"><a href="#pt-34-业务请求公共头">3.4 Cabeçalhos comuns das requisições de negócio</a></li><li class="sub"><a href="#pt-35-令牌管理建议">3.5 Recomendações de gerenciamento de Token</a></li><li class="top"><a href="#pt-4-统一响应信封">4. Envelope de resposta unificado</a></li><li class="top"><a href="#pt-5-媒体接口">5. Endpoints de mídia</a></li><li class="sub"><a href="#pt-51-文件类型与大小限制">5.1 Tipos de arquivo e limites de tamanho</a></li><li class="sub"><a href="#pt-52-单步上传">5.2 Upload em etapa única</a></li><li class="sub"><a href="#pt-53-分片上传">5.3 Upload multiparte</a></li><li class="sub"><a href="#pt-54-media_id-与去重">5.4 media_id e deduplicação</a></li><li class="sub"><a href="#pt-55-获取媒体">5.5 Obter mídia</a></li><li class="top"><a href="#pt-6-消息发送">6. Envio de mensagens</a></li><li class="sub"><a href="#pt-61-公共字段">6.1 Campos comuns</a></li><li class="sub"><a href="#pt-62-文本消息">6.2 Mensagem de texto</a></li><li class="sub"><a href="#pt-63-图片消息">6.3 Mensagem de imagem</a></li><li class="sub"><a href="#pt-64-音频和文档消息">6.4 Mensagens de áudio e documento</a></li><li class="sub"><a href="#pt-65-模板消息">6.5 Mensagem de modelo</a></li><li class="sub"><a href="#pt-66-成功响应">6.6 Resposta de sucesso</a></li><li class="top"><a href="#pt-7-发送状态查询">7. Consulta de status de envio</a></li><li class="top"><a href="#pt-8-消息模板">8. Modelos de mensagem</a></li><li class="sub"><a href="#pt-81-模板列表">8.1 Lista de modelos</a></li><li class="sub"><a href="#pt-82-模板详情">8.2 Detalhe do modelo</a></li><li class="sub"><a href="#pt-83-模板布局与消息类型">8.3 Layout do modelo e tipos de mensagem</a></li><li class="sub"><a href="#pt-84-图文模板">8.4 Modelos de texto rico (imagem+texto)</a></li><li class="sub"><a href="#pt-85-带按钮回复的模板">8.5 Modelos com botões de resposta</a></li><li class="sub"><a href="#pt-86-list-选择回复">8.6 Resposta por seleção em lista</a></li><li class="sub"><a href="#pt-87-带文件回复的账单模板">8.7 Modelos de fatura com resposta em arquivo</a></li><li class="top"><a href="#pt-9-webhook-事件回调">9. Callbacks de eventos Webhook</a></li><li class="sub"><a href="#pt-91-回调验证与签名">9.1 Verificação e assinatura do Callback</a></li><li class="sub"><a href="#pt-92-用户消息公共结构">9.2 Estrutura comum das mensagens do usuário</a></li><li class="sub"><a href="#pt-93-按消息类型读取-messages">9.3 Leitura de messages por tipo de mensagem</a></li><li class="sub"><a href="#pt-94-按钮和列表选择事件">9.4 Eventos de botões e seleção em lista</a></li><li class="sub"><a href="#pt-95-下行状态事件">9.5 Eventos de status downstream</a></li><li class="sub"><a href="#pt-96-webhook-处理与重试">9.6 Tratamento e repetição de Webhooks</a></li><li class="top"><a href="#pt-10-错误码">10. Códigos de erro</a></li><li class="top"><a href="#pt-11-联调检查单">11. Checklist de testes de integração</a></li><li class="top"><a href="#pt-安全约定">Convenções de segurança</a></li></ul></nav>
+</aside>
+<main>
+<h1 id="documentação-da-api-externa-da-plataforma-aberta-phiz">Documentação da API externa da Plataforma Aberta Phiz</h1>
+<p>Destinado a Merchants e desenvolvedores que integram mensagens da Conta Comercial Phiz, abrangendo autenticação, mídia, envio de mensagens, modelos e Webhooks.</p>
+<blockquote>
+<p><strong>Versão</strong>: v1.0 · <strong>Atualizado em</strong>: 2026-12-04</p>
+</blockquote>
+<h2 id="pt-目录">Sumário</h2>
+<ul>
+<li><a href="#pt-1-基础信息">1. Informações básicas</a></li>
+<li><a href="#pt-2-对接流程总览">2. Visão geral do fluxo de integração</a></li>
+<li><a href="#pt-3-鉴权获取与刷新令牌">3. Autenticação: obtenção e renovação do Token</a></li>
+<li><a href="#pt-4-统一响应信封">4. Envelope de resposta unificado</a></li>
+<li><a href="#pt-5-媒体接口">5. Endpoints de mídia</a></li>
+<li><a href="#pt-6-消息发送">6. Envio de mensagens</a></li>
+<li><a href="#pt-7-发送状态查询">7. Consulta de status de envio</a></li>
+<li><a href="#pt-8-消息模板">8. Modelos de mensagem</a></li>
+<li><a href="#pt-83-模板布局与消息类型">8.3 Layout do modelo e tipos de mensagem</a></li>
+<li><a href="#pt-84-图文模板">8.4 Modelos de texto rico (imagem+texto)</a></li>
+<li><a href="#pt-85-带按钮回复的模板">8.5 Modelos com botões de resposta</a></li>
+<li><a href="#pt-86-list-选择回复">8.6 Resposta por seleção em lista</a></li>
+<li><a href="#pt-87-带文件回复的账单模板">8.7 Modelos de fatura com resposta em arquivo</a></li>
+<li><a href="#pt-9-webhook-事件回调">9. Callbacks de eventos Webhook</a></li>
+<li><a href="#pt-93-按消息类型读取-messages">9.3 Leitura de messages por tipo de mensagem</a></li>
+<li><a href="#pt-94-按钮和列表选择事件">9.4 Eventos de botões e seleção em lista</a></li>
+<li><a href="#pt-95-下行状态事件">9.5 Eventos de status downstream</a></li>
+<li><a href="#pt-10-错误码">10. Códigos de erro</a></li>
+<li><a href="#pt-11-联调检查单">11. Checklist de testes de integração</a></li>
+</ul>
+<h2 id="pt-1-基础信息">1. Informações básicas</h2>
+<h3 id="pt-11-环境地址">1.1 Endereços dos ambientes</h3>
+<table>
+<thead>
+<tr>
+<th>Ambiente</th>
+<th>Endereço do Gateway</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Produção</td>
+<td><code>https://open.phizchat.com</code></td>
+<td>Endereço oficial de integração</td>
+</tr>
+<tr>
+<td>Testes</td>
+<td><code>https://open-test.phiz-internal.com</code></td>
+<td>Domínio interno; requer acesso à rede interna/VPN para resolução</td>
+</tr>
+</tbody>
+</table>
+<p>Todos os caminhos de endpoint começam com <code>/api</code>; o Gateway remove esse prefixo antes de encaminhar (o integrador chama sempre incluindo <code>/api</code>):</p>
+<pre><code class="language-text">https://open.phizchat.com/api/oauth2/token   →  Gateway /oauth2/token
+https://open.phizchat.com/api/v1.0/common/media  →  Gateway /v1.0/common/media
+</code></pre>
+<h3 id="pt-12-通用约定">1.2 Convenções gerais</h3>
+<ul>
+<li>Os corpos de requisição/resposta são JSON (exceto o upload de mídia; consulte a seção 5);</li>
+<li>Nomenclatura de campos: os campos de negócio usam <code>snake_case</code> (incluindo o endpoint de Token); siga os exemplos de cada endpoint;</li>
+<li>Codificação de caracteres UTF-8;</li>
+<li>Timestamps: nas mensagens e status do Webhook do Merchant, <code>timestamp</code> usa uma string de segundos Unix.</li>
+</ul>
+<h3 id="pt-13-接入前提">1.3 Pré-requisitos de integração</h3>
+<p>Antes da integração, conclua no lado da plataforma:</p>
+<ol>
+<li>Registre um aplicativo na Plataforma Aberta e obtenha o <code>AppID</code> (prefixo <code>app_</code>) e o <code>AppSecret</code> (prefixo <code>sk_</code>);</li>
+<li>Confirme a lista de scopes autorizados do aplicativo (consulte <a href="#pt-32-scope-列表">3.2</a>);</li>
+<li>Configure o endereço de Callback do Webhook, o verify token e a chave de assinatura (consulte a seção 9).</li>
+</ol>
+<h2 id="pt-2-对接流程总览">2. Visão geral do fluxo de integração</h2>
+<p><strong>Caminho mínimo de integração</strong>: obter Token → enviar mensagem de texto → receber Webhook de status. Mensagens de mídia e de modelo são adicionadas conforme a necessidade.</p>
+<h3 id="pt-分步说明">Descrição passo a passo</h3>
+<ol>
+<li><strong>Obter Token</strong>: troque <code>CLIENT_CREDENTIALS</code> por um <code>access_token</code> (validade de <code>expires_in</code> segundos). Em seguida, todas as requisições de negócio levam os cabeçalhos <code>Authorization: Bearer &lt;token&gt;</code> e <code>X-Phiz-App-Id: &lt;app_id&gt;</code>;</li>
+<li><strong>Upload de mídia</strong> (antes de enviar mensagens de imagem/áudio/documento): arquivos ≤16 MiB usam upload em etapa única; arquivos &gt;16 MiB usam sessão de upload multiparte. Após concluir o upload, use o <code>data.id</code> da resposta como ID de mídia na requisição de envio.</li>
+<li><strong>Envio de mensagem</strong>: <code>request_id</code> é a chave de idempotência; reenviar a mesma chave retorna o <code>message_id</code> original; a resposta apenas indica que <strong>a plataforma aceitou a requisição</strong> — o resultado da entrega é definido pelo evento de status do Webhook;</li>
+<li><strong>Receber Webhooks</strong>: a plataforma entrega mensagens inbound (<code>business.message.received</code>) e status de envio (<code>business.message.result</code>) ao endereço de Callback do Merchant; o Callback deve implementar a verificação GET e a validação de assinatura do POST.</li>
+</ol>
+<h2 id="pt-3-鉴权获取与刷新令牌">3. Autenticação: obtenção e renovação do Token</h2>
+<h3 id="pt-31-获取访问令牌">3.1 Obter Token de acesso</h3>
+<pre><code class="language-http">POST /api/oauth2/token
+Content-Type: application/json
+</code></pre>
+<p>Corpo da requisição (<code>CLIENT_CREDENTIALS</code>, autenticação inicial/completa):</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th style="text-align: right;">Obrigatório</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grant_type</code></td>
+<td>string</td>
+<td style="text-align: right;">Sim</td>
+<td>Fixo <code>CLIENT_CREDENTIALS</code></td>
+</tr>
+<tr>
+<td><code>app_id</code></td>
+<td>string</td>
+<td style="text-align: right;">Sim</td>
+<td>ID do aplicativo, prefixo <code>app_</code></td>
+</tr>
+<tr>
+<td><code>app_secret</code></td>
+<td>string</td>
+<td style="text-align: right;">Sim</td>
+<td>Chave do aplicativo, prefixo <code>sk_</code></td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>string</td>
+<td style="text-align: right;">Sim</td>
+<td>Escopos de autorização separados por vírgula; consulte 3.2</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{
+  &quot;grant_type&quot;: &quot;CLIENT_CREDENTIALS&quot;,
+  &quot;app_id&quot;: &quot;app_xxxxxxxxxxxx&quot;,
+  &quot;app_secret&quot;: &quot;sk_xxxxxxxxxxxx&quot;,
+  &quot;scope&quot;: &quot;read:media,write:media,read:business:templates,write:business:messages,read:business:messages&quot;
+}
+</code></pre>
+<p>Resposta de sucesso:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;access_token&quot;: &quot;&lt;access-token&gt;&quot;,
+    &quot;refresh_token&quot;: &quot;&lt;refresh-token&gt;&quot;,
+    &quot;token_type&quot;: &quot;Bearer&quot;,
+    &quot;expires_in&quot;: 3600
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>access_token</code></td>
+<td>Token de acesso; use em <code>Authorization: Bearer &lt;access_token&gt;</code></td>
+</tr>
+<tr>
+<td><code>refresh_token</code></td>
+<td>Token de renovação; usado para renovar via <code>REFRESH_TOKEN</code></td>
+</tr>
+<tr>
+<td><code>token_type</code></td>
+<td>Fixo <code>Bearer</code></td>
+</tr>
+<tr>
+<td><code>expires_in</code></td>
+<td>Validade (segundos)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pt-32-scope-列表">3.2 Lista de scopes</h3>
+<table>
+<thead>
+<tr>
+<th>scope</th>
+<th>Capacidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read:media</code></td>
+<td>Leitura de mídia</td>
+</tr>
+<tr>
+<td><code>write:media</code></td>
+<td>Upload de mídia</td>
+</tr>
+<tr>
+<td><code>read:business:templates</code></td>
+<td>Lista/detalhe de modelos</td>
+</tr>
+<tr>
+<td><code>write:business:messages</code></td>
+<td>Envio de mensagens</td>
+</tr>
+<tr>
+<td><code>read:business:messages</code></td>
+<td>Consulta de status de envio</td>
+</tr>
+</tbody>
+</table>
+<p>Os scopes seguem a autorização efetiva do aplicativo; requisições com scopes não autorizados serão rejeitadas.</p>
+<h3 id="pt-33-刷新令牌">3.3 Renovar Token</h3>
+<pre><code class="language-json">{
+  &quot;grant_type&quot;: &quot;REFRESH_TOKEN&quot;,
+  &quot;app_id&quot;: &quot;app_xxxxxxxxxxxx&quot;,
+  &quot;app_secret&quot;: &quot;sk_xxxxxxxxxxxx&quot;,
+  &quot;refresh_token&quot;: &quot;&lt;refresh-token&gt;&quot;
+}
+</code></pre>
+<p>A estrutura da resposta é a mesma da seção 3.1.</p>
+<h3 id="pt-34-业务请求公共头">3.4 Cabeçalhos comuns das requisições de negócio</h3>
+<p>Exceto no endpoint de Token, todas as requisições devem conter:</p>
+<pre><code class="language-http">Authorization: Bearer &lt;access-token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+</code></pre>
+<p>O <code>X-Phiz-App-Id</code> deve corresponder ao aplicativo ao qual o Token pertence; caso contrário, retorna 401/403.</p>
+<h3 id="pt-35-令牌管理建议">3.5 Recomendações de gerenciamento de Token</h3>
+<ol>
+<li>Considere o Token como prestes a expirar 60 segundos antes de <code>expires_in</code> e renove-o antecipadamente;</li>
+<li>Em cenários concorrentes, mantenha apenas uma requisição de renovação em andamento por aplicativo, evitando trocas de Token concorrentes;</li>
+<li>Ao receber HTTP 401 em uma requisição de negócio: renove o Token e <strong>tente novamente uma vez</strong>; se a renovação falhar, descarte o <code>refresh_token</code> e volte ao <code>CLIENT_CREDENTIALS</code> para obter um novo Token;</li>
+<li>Não reenvie automaticamente requisições de mensagens (envio de mensagens) em caso de 5xx/429, para evitar entregas duplicadas; a idempotência depende do <code>request_id</code> (consulte <a href="#pt-96-webhook-处理与重试">9.6</a>).</li>
+</ol>
+<h2 id="pt-4-统一响应信封">4. Envelope de resposta unificado</h2>
+<p>Estrutura de resposta unificada dos endpoints JSON de negócio:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: {} }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP 2xx e <code>code=200</code></td>
+<td>Leia <code>data</code></td>
+</tr>
+<tr>
+<td>HTTP 401</td>
+<td>Renove o Token e tente novamente uma vez</td>
+</tr>
+<tr>
+<td>HTTP 400/403/409</td>
+<td>Leia <code>msg</code> e o código de erro; trate como erro de parâmetros/permissão</td>
+</tr>
+<tr>
+<td>HTTP 413</td>
+<td>Arquivo acima do limite de tamanho</td>
+</tr>
+<tr>
+<td>HTTP 429</td>
+<td>Leia o cabeçalho <code>Retry-After</code> e aplique backoff</td>
+</tr>
+<tr>
+<td>HTTP 5xx ou resposta não JSON</td>
+<td>Considere a plataforma temporariamente indisponível; <strong>não reenvie mensagens automaticamente</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Exceção: o endpoint de leitura de mídia pode retornar o envelope JSON ou o binário diretamente; distinga pelo <code>Content-Type</code> (consulte <a href="#pt-55-获取媒体">5.5</a>).</p>
+<h2 id="pt-5-媒体接口">5. Endpoints de mídia</h2>
+<h3 id="pt-51-文件类型与大小限制">5.1 Tipos de arquivo e limites de tamanho</h3>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>Extensões</th>
+<th style="text-align: right;">Limite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image</code></td>
+<td>jpg/jpeg/png/gif/bmp/webp</td>
+<td style="text-align: right;">5 MiB</td>
+</tr>
+<tr>
+<td><code>audio</code></td>
+<td>mp3/m4a/aac/ogg/wav/amr</td>
+<td style="text-align: right;">16 MiB</td>
+</tr>
+<tr>
+<td><code>video</code></td>
+<td>mp4/mov/m4v/webm/3gp</td>
+<td style="text-align: right;">16 MiB</td>
+</tr>
+<tr>
+<td><code>document</code></td>
+<td>Outras extensões ou sem extensão</td>
+<td style="text-align: right;">100 MiB</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Arquivos ≤16 MiB usam o <a href="#pt-52-单步上传">5.2 upload em etapa única</a>; acima de 16 MiB usam o <a href="#pt-53-分片上传">5.3 upload multiparte</a>.</p>
+</blockquote>
+<h3 id="pt-52-单步上传">5.2 Upload em etapa única</h3>
+<pre><code class="language-http">POST /api/v1.0/common/media
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+Content-Type: multipart/form-data
+</code></pre>
+<p>Campos do formulário:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th style="text-align: right;">Obrigatório</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td style="text-align: right;">Sim</td>
+<td><code>image</code> / <code>video</code> / <code>audio</code> / <code>document</code></td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>binary</td>
+<td style="text-align: right;">Sim</td>
+<td>Conteúdo do arquivo</td>
+</tr>
+</tbody>
+</table>
+<p>Resposta de sucesso:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;id&quot;: &quot;media_123&quot; } }
+</code></pre>
+<p>O <code>data.id</code> é o ID de mídia, usado em campos como <code>image.id</code> no envio de mensagens de mídia.</p>
+<h3 id="pt-53-分片上传">5.3 Upload multiparte</h3>
+<p>Três etapas: criar a sessão → enviar as partes → concluir. O tamanho de cada parte é <strong>5 MiB</strong> e a numeração começa em <strong>1</strong>.</p>
+<p><strong>① Criar a sessão</strong></p>
+<pre><code class="language-http">POST /api/v1.0/common/media/sessions
+Content-Type: application/json
+</code></pre>
+<pre><code class="language-json">{
+  &quot;media_type&quot;: &quot;document&quot;,
+  &quot;filename&quot;: &quot;large.zip&quot;,
+  &quot;size&quot;: 73400320,
+  &quot;sha256&quot;: &quot;&lt;sha256 do arquivo, hex minúsculo de 64 dígitos, opcional&gt;&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th style="text-align: right;">Obrigatório</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>media_type</code></td>
+<td style="text-align: right;">Sim</td>
+<td>Igual ao <code>type</code> de 5.1</td>
+</tr>
+<tr>
+<td><code>filename</code></td>
+<td style="text-align: right;">Sim</td>
+<td>Nome do arquivo</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td style="text-align: right;">Sim</td>
+<td>Tamanho do arquivo em bytes</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td style="text-align: right;">Não</td>
+<td>Digest do arquivo; a plataforma o usa para deduplicação — <strong>se o arquivo já existir, retorna o media_id diretamente, sem upload</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Resposta:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;session_id&quot;: &quot;session_123&quot;,
+    &quot;deduplicated&quot;: false,
+    &quot;media_id&quot;: null
+  }
+}
+</code></pre>
+<p>Quando <code>deduplicated=true</code> e <code>media_id</code> está presente, pule as duas etapas seguintes e use esse <code>media_id</code> diretamente.</p>
+<p><strong>② Enviar as partes</strong></p>
+<pre><code class="language-http">POST /api/v1.0/common/media/{sessionId}/parts/{partNumber}
+Content-Type: application/octet-stream
+</code></pre>
+<p>O corpo da requisição é o conteúdo binário da parte (parte n = bytes <code>[(n-1)×5MiB, n×5MiB)</code> do arquivo).</p>
+<p>Resposta:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;part_number&quot;: 1, &quot;etag&quot;: &quot;&lt;etag&gt;&quot; } }
+</code></pre>
+<p>Registre o <code>etag</code> de cada parte para enviá-los na conclusão. Se a resposta não trouxer <code>part_number</code>, registre pelo número de parte usado na requisição.</p>
+<p><strong>③ Concluir o upload</strong></p>
+<pre><code class="language-http">PATCH /api/v1.0/common/media/sessions/{sessionId}
+Content-Type: application/json
+</code></pre>
+<pre><code class="language-json">{
+  &quot;parts&quot;: [
+    { &quot;partNumber&quot;: 1, &quot;etag&quot;: &quot;etag-1&quot; },
+    { &quot;partNumber&quot;: 2, &quot;etag&quot;: &quot;etag-2&quot; }
+  ]
+}
+</code></pre>
+<p>Resposta de sucesso:</p>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;id&quot;: &quot;&lt;media_id&gt;&quot; } }
+</code></pre>
+<p>O <code>data.id</code> é o ID de mídia (na implementação atual, igual ao ID da sessão) e pode ser referenciado diretamente no envio de mensagens.</p>
+<blockquote>
+<p>Se o upload multiparte falhar, atualmente é necessário criar uma nova sessão e reenviar o arquivo completo; reenviar <code>complete</code> com a mesma lista de partes não deve gerar múltiplas mídias.</p>
+</blockquote>
+<h3 id="pt-54-media_id-与去重">5.4 media_id e deduplicação</h3>
+<p>Tanto o upload em etapa única quanto o multiparte suportam deduplicação por sha256 do arquivo: reenviar um arquivo de conteúdo idêntico retorna o ID da mídia já armazenada na plataforma. Use o mesmo <code>media_id</code> para enviar mensagens a múltiplos destinatários, sem upload repetido.</p>
+<h3 id="pt-55-获取媒体">5.5 Obter mídia</h3>
+<pre><code class="language-http">GET /api/v1.0/common/media/{mediaId}
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+</code></pre>
+<p>Duas formas de resposta, distinguidas pelo <code>Content-Type</code>:</p>
+<ol>
+<li>Metadados JSON:</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;media_123&quot;,
+    &quot;url&quot;: &quot;https://&lt;oss-host&gt;/...?&lt;parâmetros de assinatura&gt;&quot;,
+    &quot;mime_type&quot;: &quot;image/png&quot;,
+    &quot;file_size&quot;: 1024
+  }
+}
+</code></pre>
+<ol start="2">
+<li>O binário do arquivo retornado diretamente.</li>
+</ol>
+<p>O <code>data.url</code> é um <strong>endereço assinado por tempo limitado (válido por cerca de 5 minutos)</strong>; após expirar, chame este endpoint novamente para obter um novo endereço. Recursos de mídia recebidos em mensagens também são obtidos por este endpoint, pelo <code>id</code>.</p>
+<h2 id="pt-6-消息发送">6. Envio de mensagens</h2>
+<pre><code class="language-http">POST /api/v1.0/openapi/business/messages
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+Content-Type: application/json
+</code></pre>
+<h3 id="pt-61-公共字段">6.1 Campos comuns</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th style="text-align: right;">Obrigatório</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request_id</code></td>
+<td>string</td>
+<td style="text-align: right;">Sim</td>
+<td>Chave de idempotência gerada pelo chamador (recomenda-se UUID). Repita a requisição usando o <code>request_id</code> e o corpo originais</td>
+</tr>
+<tr>
+<td><code>to_type</code></td>
+<td>enum</td>
+<td style="text-align: right;">Sim</td>
+<td><code>phone</code> / <code>open_id</code>. Os exemplos usam <code>phone</code> uniformemente. O suporte a identidades públicas segue a configuração efetiva do Gateway</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>string</td>
+<td style="text-align: right;">Sim</td>
+<td>Para <code>phone</code>, use E.164 (ex.: <code>+5511999999999</code>); <code>open_id</code> tem o prefixo <code>pz_</code> (ex.: <code>pz_xxdas2342342</code>)</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>enum</td>
+<td style="text-align: right;">Sim</td>
+<td><code>text</code> / <code>image</code> / <code>video</code> / <code>audio</code> / <code>document</code> / <code>template</code></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td style="text-align: right;">Sim</td>
+<td>Categoria da mensagem: <code>USER_REPLY</code> (janela de 24 horas), <code>UTILITY</code> (requer autorização do usuário). <strong>Mensagens de modelo devem corresponder à category do próprio modelo</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="pt-62-文本消息">6.2 Mensagem de texto</h3>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;9e4b5f8e-0b5f-4f48-9c4a-a8f7a9e4d0f1&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+5511999999999&quot;,
+  &quot;type&quot;: &quot;text&quot;,
+  &quot;category&quot;: &quot;USER_REPLY&quot;,
+  &quot;text&quot;: { &quot;body&quot;: &quot;Olá, vou cuidar disso para você.&quot; }
+}
+</code></pre>
+<h3 id="pt-63-图片消息">6.3 Mensagem de imagem</h3>
+<p>Cada mensagem <code>type=image</code> envia uma imagem. <code>image.id</code> é obrigatório: preencha com o <code>data.id</code> retornado pelo endpoint de upload de mídia da seção 5.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+5511999999999&quot;,
+  &quot;type&quot;: &quot;image&quot;,
+  &quot;category&quot;: &quot;USER_REPLY&quot;,
+  &quot;image&quot;: { &quot;id&quot;: &quot;media_123&quot;, &quot;caption&quot;: &quot;Captura de tela do pedido&quot; }
+}
+</code></pre>
+<h3 id="pt-64-音频和文档消息">6.4 Mensagens de áudio e documento</h3>
+<blockquote>
+<p>Atualmente, o serviço Business retorna <code>MESSAGE_PROTOCOL_UNSUPPORTED</code> para envios downstream <code>type=video</code>. Para o Callback inbound de vídeo, consulte a seção 9.3.</p>
+</blockquote>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;document&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;document&quot;: { &quot;id&quot;: &quot;media_456&quot;, &quot;filename&quot;: &quot;invoice.pdf&quot;, &quot;caption&quot;: &quot;Sua fatura&quot; }
+}
+</code></pre>
+<p>Campos do objeto de mídia:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Aplica-se a</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>image</code>, <code>audio</code>, <code>document</code></td>
+<td>Obrigatório: preencha com o <code>data.id</code> retornado pelo endpoint de upload de mídia</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td>image/document</td>
+<td>Texto descritivo opcional; não usado para áudio</td>
+</tr>
+<tr>
+<td><code>filename</code></td>
+<td>document</td>
+<td>Nome do arquivo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pt-65-模板消息">6.5 Mensagem de modelo</h3>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+5511999999999&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;order_status&quot;,
+    &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+    &quot;components&quot;: [
+      {
+        &quot;type&quot;: &quot;body&quot;,
+        &quot;parameters&quot;: [
+          { &quot;type&quot;: &quot;text&quot;, &quot;parameter_name&quot;: &quot;order_id&quot;, &quot;text&quot;: &quot;A10001&quot; }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p>Regras:</p>
+<ul>
+<li>Localize o modelo por <code>template.code</code> + <code>language.code</code> (consulte antes pela <a href="#pt-8-消息模板">seção 8</a>);</li>
+<li><code>components[].type</code> costuma ser <code>body</code> (texto do corpo) ou <code>header</code> (cabeçalho, pode conter imagem);</li>
+<li>Para <code>parameters[]</code>, o <code>parameter_name</code>, o tipo, a obrigatoriedade e os limites de tamanho seguem a declaração retornada no detalhe do modelo; valores ausentes ou fora do limite serão rejeitados;</li>
+<li><code>category</code> deve corresponder à categoria aprovada do modelo.</li>
+</ul>
+<h3 id="pt-66-成功响应">6.6 Resposta de sucesso</h3>
+<pre><code class="language-json">{ &quot;code&quot;: 200, &quot;msg&quot;: &quot;success&quot;, &quot;data&quot;: { &quot;message_id&quot;: &quot;80001&quot; } }
+</code></pre>
+<p>Use o <code>message_id</code> para correlacionar eventos de status do Webhook e consultas de status. <strong>Esta resposta indica apenas que a plataforma aceitou o envio</strong>; entrega/leitura/falha são definidas pelo evento <code>business.message.result</code> (ou pela consulta da seção 7).</p>
+<h2 id="pt-7-发送状态查询">7. Consulta de status de envio</h2>
+<p>Consulte o status de cada destinatário por ID de mensagem (compensação caso Webhooks sejam perdidos):</p>
+<pre><code class="language-http">GET /api/v1.0/openapi/business/messages/{messageId}/status
+Authorization: Bearer &lt;token&gt;
+X-Phiz-App-Id: &lt;app-id&gt;
+</code></pre>
+<p>Resposta:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;message_id&quot;: &quot;80001&quot;,
+    &quot;request_id&quot;: &quot;&lt;uuid&gt;&quot;,
+    &quot;statuses&quot;: [
+      {
+        &quot;id&quot;: &quot;80001&quot;,
+        &quot;status&quot;: &quot;delivered&quot;,
+        &quot;timestamp&quot;: &quot;1795230000&quot;,
+        &quot;errors&quot;: []
+      }
+    ],
+    &quot;next_cursor&quot;: null
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>statuses[].id</code></td>
+<td>O mesmo <code>message_id</code> retornado pelo endpoint de envio</td>
+</tr>
+<tr>
+<td><code>statuses[].status</code></td>
+<td><code>pending</code> / <code>sent</code> / <code>delivered</code> / <code>read</code> / <code>failed</code></td>
+</tr>
+<tr>
+<td><code>statuses[].timestamp</code></td>
+<td>Timestamp em segundos</td>
+</tr>
+<tr>
+<td><code>statuses[].errors[]</code></td>
+<td>Em caso de falha: <code>code</code>, <code>title</code></td>
+</tr>
+<tr>
+<td><code>next_cursor</code></td>
+<td>Cursor de paginação; vazio/<code>null</code> indica a última página</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pt-8-消息模板">8. Modelos de mensagem</h2>
+<h3 id="pt-81-模板列表">8.1 Lista de modelos</h3>
+<pre><code class="language-http">GET /api/v1.0/openapi/business/message-templates?language=zh-CN&amp;pageSize=20&amp;cursor=&lt;cursor&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th style="text-align: right;">Obrigatório</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>language</code></td>
+<td style="text-align: right;">Não</td>
+<td>Código de idioma (<code>zh-CN</code> / <code>en-US</code> / <code>pt-PT</code>, formato com hífen)</td>
+</tr>
+<tr>
+<td><code>pageSize</code></td>
+<td style="text-align: right;">Não</td>
+<td>Itens por página</td>
+</tr>
+<tr>
+<td><code>cursor</code></td>
+<td style="text-align: right;">Não</td>
+<td>Cursor de paginação; não envie na primeira página</td>
+</tr>
+</tbody>
+</table>
+<p>Resposta (campos públicos atuais: <code>items</code> e <code>nextCursor</code>):</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 200,
+  &quot;msg&quot;: &quot;success&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;code&quot;: &quot;order_status&quot;,
+        &quot;name&quot;: &quot;Status do pedido&quot;,
+        &quot;category&quot;: &quot;UTILITY&quot;,
+        &quot;version&quot;: 3,
+        &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+        &quot;components&quot;: []
+      }
+    ],
+    &quot;nextCursor&quot;: &quot;&quot;
+  }
+}
+</code></pre>
+<h3 id="pt-82-模板详情">8.2 Detalhe do modelo</h3>
+<pre><code class="language-http">GET /api/v1.0/openapi/business/message-templates/{code}?language=zh-CN
+</code></pre>
+<p>Estrutura de <code>components</code> na resposta:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;order_status&quot;,
+  &quot;name&quot;: &quot;Status do pedido&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;version&quot;: 3,
+  &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+  &quot;components&quot;: [
+    {
+      &quot;type&quot;: &quot;body&quot;,
+      &quot;elements&quot;: [ { &quot;type&quot;: &quot;TEXT&quot;, &quot;text&quot;: &quot;Pedido {{order_id}} enviado&quot; } ],
+      &quot;parameters&quot;: [
+        {
+          &quot;parameter_name&quot;: &quot;order_id&quot;,
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;valueType&quot;: &quot;STRING&quot;,
+          &quot;required&quot;: true,
+          &quot;maxLength&quot;: 64
+        }
+      ]
+    },
+    {
+      &quot;type&quot;: &quot;buttons&quot;,
+      &quot;buttons&quot;: [ { &quot;id&quot;: &quot;btn_1&quot;, &quot;type&quot;: &quot;QuickReply&quot;, &quot;label&quot;: &quot;Acompanhar envio&quot;, &quot;text&quot;: &quot;Por favor, verifique o andamento do meu pedido&quot;, &quot;options&quot;: [] } ],
+      &quot;parameters&quot;: []
+    }
+  ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>header</code></td>
+<td>Cabeçalho; <code>elements</code> pode ser texto ou <code>IMAGE</code> (<code>mediaId</code> aponta para uma imagem já enviada)</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>Corpo; <code>{{parameter_name}}</code> é o placeholder da variável, preenchido conforme a declaração em <code>parameters</code></td>
+</tr>
+<tr>
+<td><code>footer</code></td>
+<td>Texto do rodapé</td>
+</tr>
+<tr>
+<td><code>buttons</code></td>
+<td>Grupo de botões do modelo</td>
+</tr>
+</tbody>
+</table>
+<p><code>parameters[]</code> declara as restrições das variáveis (<code>parameter_name</code>/<code>type</code>/<code>required</code>/<code>maxLength</code>/<code>allowedValues</code>); os valores efetivos enviados na mensagem de modelo devem satisfazer a declaração.</p>
+<h3 id="pt-83-模板布局与消息类型">8.3 Layout do modelo e tipos de mensagem</h3>
+<p>Os <code>components</code> do detalhe do modelo formam o layout fixo do modelo. A requisição de envio informa apenas o código do modelo, o idioma e os valores das variáveis — não reenvia textos de botões, linhas de lista, categoria nem a definição do modelo. A implementação atual suporta as combinações de layout abaixo.</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Conteúdo</th>
+<th>Parâmetros variáveis no envio</th>
+<th>Regra atual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>header</code></td>
+<td>Um ou mais elementos de texto ou mídia</td>
+<td><code>text</code>, <code>image</code>, <code>video</code>, <code>document</code></td>
+<td>O <code>id</code> do objeto de mídia recebe o <code>data.id</code> retornado pelo endpoint de upload</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>Um ou mais elementos de texto/mídia</td>
+<td>Valores enviados item a item conforme a declaração do modelo</td>
+<td>Variáveis de texto casam por nome exato; parâmetros desconhecidos, ausentes ou duplicados são rejeitados</td>
+</tr>
+<tr>
+<td><code>footer</code></td>
+<td>Texto ou mídia fixos</td>
+<td>Parâmetros de mídia declarados no modelo</td>
+<td>Texto fixo</td>
+</tr>
+<tr>
+<td><code>buttons</code></td>
+<td>QuickReply, Link, Submit</td>
+<td>Atualmente não aceita parâmetros dinâmicos de botão</td>
+<td>Textos, IDs de ação, destinos e opções vêm do snapshot do modelo</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo de detalhe de modelo de texto.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;body&quot;,
+  &quot;elements&quot;: [
+    { &quot;type&quot;: &quot;TEXT&quot;, &quot;text&quot;: &quot;Pedido {{order_no}} enviado&quot; }
+  ],
+  &quot;parameters&quot;: [
+    {
+      &quot;parameter_name&quot;: &quot;order_no&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;valueType&quot;: &quot;STRING&quot;,
+      &quot;required&quot;: true,
+      &quot;maxLength&quot;: 32
+    }
+  ]
+}
+</code></pre>
+<p>Exemplo de detalhe de modelo de mídia.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;header&quot;,
+  &quot;elements&quot;: [
+    { &quot;type&quot;: &quot;DOCUMENT&quot;, &quot;mediaVariable&quot;: &quot;billing_document&quot; }
+  ],
+  &quot;parameters&quot;: [
+    {
+      &quot;parameter_name&quot;: &quot;billing_document&quot;,
+      &quot;type&quot;: &quot;document&quot;,
+      &quot;valueType&quot;: &quot;MEDIA_REF&quot;,
+      &quot;required&quot;: true
+    }
+  ]
+}
+</code></pre>
+<p><code>parameters[].type</code> atualmente usa <code>text</code>, <code>image</code>, <code>video</code>, <code>document</code>. Parâmetros de mídia usam o objeto com o mesmo nome do tipo; o <code>id</code> recebe o <code>data.id</code> retornado pelo endpoint de upload de mídia da seção 5.</p>
+<h3 id="pt-84-图文模板">8.4 Modelos de texto rico (imagem+texto)</h3>
+<p>Mensagens de texto rico combinam mídia no <code>header</code>, texto no <code>body</code> e um <code>footer</code> opcional. No envio, preencha apenas as variáveis definidas no modelo.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_image_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+8613800000000&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;order_image_notice&quot;,
+    &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+    &quot;components&quot;: [
+      {
+        &quot;type&quot;: &quot;header&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;type&quot;: &quot;image&quot;,
+            &quot;parameter_name&quot;: &quot;cover&quot;,
+            &quot;image&quot;: { &quot;id&quot;: &quot;media_image_001&quot; }
+          }
+        ]
+      },
+      {
+        &quot;type&quot;: &quot;body&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;type&quot;: &quot;text&quot;,
+            &quot;parameter_name&quot;: &quot;order_no&quot;,
+            &quot;text&quot;: &quot;A10001&quot;
+          }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p>O <code>parameter_name</code> deve corresponder exatamente à declaração no detalhe do modelo.</p>
+<h3 id="pt-85-带按钮回复的模板">8.5 Modelos com botões de resposta</h3>
+<p>Consulte primeiro o detalhe do modelo, localize em <code>components</code> o componente com <code>type=buttons</code> e verifique cada <code>buttons[].type</code>. Esse valor é fixado pela definição do modelo. Ao chamar o endpoint de envio, preencha o <code>type</code> de nível superior com <code>template</code>, o <code>template.code</code> com o código do modelo que contém os tipos de botão desejados e o <code>template.language.code</code> com o idioma do modelo. Em <code>template.components</code>, preencha apenas variáveis do modelo, como corpo e mídia. Modelos fixos podem omitir <code>components</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Cenário de integração</th>
+<th><code>buttons[].type</code> no detalhe do modelo</th>
+<th>Campos do botão no modelo</th>
+<th>Como tratar o clique do usuário</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usuário responde com um texto fixo</td>
+<td><code>QuickReply</code></td>
+<td><code>id</code> é o identificador do botão, <code>label</code> é o texto exibido, <code>text</code> é o texto efetivamente enviado</td>
+<td>Chega <code>type=text</code>; leia a resposta do usuário em <code>text.body</code></td>
+</tr>
+<tr>
+<td>Backend executa uma ação pelo identificador do botão</td>
+<td><code>Submit</code></td>
+<td><code>id</code> é o identificador da ação, <code>label</code> é o texto exibido</td>
+<td>Chega <code>type=button</code>; use <code>button.action_id</code> para decidir a operação e <code>context.id</code> para vincular à mensagem downstream original</td>
+</tr>
+<tr>
+<td>Usuário escolhe uma opção</td>
+<td><code>Submit</code></td>
+<td>Configure o <code>id</code> e o <code>label</code> de cada opção em <code>options</code></td>
+<td>Leia o ID da opção conforme a seção 9.4. Exemplo de modelo de lista na seção 8.6</td>
+</tr>
+<tr>
+<td>Abrir página web</td>
+<td><code>Link</code></td>
+<td><code>id</code> é o identificador do botão, <code>label</code> é o texto exibido, <code>url</code> é o endereço configurado no modelo</td>
+<td>Abre a página web</td>
+</tr>
+</tbody>
+</table>
+<p>O trecho de detalhe de modelo abaixo mostra os campos dos três tipos de botão em um mesmo modelo. O corpo fixo e os botões são enviados junto com o modelo.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;buttons&quot;,
+  &quot;title&quot;: &quot;Processamento do pedido&quot;,
+  &quot;description&quot;: &quot;Selecione uma operação&quot;,
+  &quot;buttons&quot;: [
+    {
+      &quot;id&quot;: &quot;ask_delivery&quot;,
+      &quot;type&quot;: &quot;QuickReply&quot;,
+      &quot;label&quot;: &quot;Consultar envio&quot;,
+      &quot;text&quot;: &quot;Por favor, consulte o andamento do meu envio&quot;
+    },
+    {
+      &quot;id&quot;: &quot;confirm_receipt&quot;,
+      &quot;type&quot;: &quot;Submit&quot;,
+      &quot;label&quot;: &quot;Confirmar recebimento&quot;,
+      &quot;options&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;open_detail&quot;,
+      &quot;type&quot;: &quot;Link&quot;,
+      &quot;label&quot;: &quot;Ver detalhes&quot;,
+      &quot;url&quot;: &quot;https://example.com/orders/A10001&quot;
+    }
+  ],
+  &quot;parameters&quot;: []
+}
+</code></pre>
+<p>O <code>id</code> da ação deve ser único dentro do modelo.</p>
+<p>Ao usar o modelo de exemplo <code>order_actions</code>, a requisição de envio é a seguinte. O servidor inclui os botões já configurados com base no código do modelo.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_order_actions_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;order_actions&quot;,
+    &quot;language&quot;: {
+      &quot;code&quot;: &quot;zh-CN&quot;
+    }
+  }
+}
+</code></pre>
+<h3 id="pt-86-list-选择回复">8.6 Resposta por seleção em lista</h3>
+<p>A implementação atual modela a seleção em lista como uma ação <code>Submit</code> com <code>options</code> em <code>buttons</code>, e não como um campo <code>list</code> independente na requisição de envio. A lista suporta apenas seleção única.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;buttons&quot;,
+  &quot;title&quot;: &quot;Selecionar fatura&quot;,
+  &quot;description&quot;: &quot;Selecione o mês para download&quot;,
+  &quot;buttons&quot;: [
+    {
+      &quot;id&quot;: &quot;select_bill&quot;,
+      &quot;type&quot;: &quot;Submit&quot;,
+      &quot;label&quot;: &quot;Selecionar mês&quot;,
+      &quot;options&quot;: [
+        { &quot;id&quot;: &quot;2026-10&quot;, &quot;label&quot;: &quot;Outubro de 2026&quot; },
+        { &quot;id&quot;: &quot;2026-11&quot;, &quot;label&quot;: &quot;Novembro de 2026&quot; }
+      ]
+    }
+  ],
+  &quot;parameters&quot;: []
+}
+</code></pre>
+<p>As opções da lista ficam na definição do modelo. Com múltiplas opções configuradas, o usuário envia uma opção por vez. Para os formatos de Callback, consulte 9.4.</p>
+<p>O exemplo de envio usa um modelo com corpo e ações fixos, omitindo <code>components</code>.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_bill_selection_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;bill_selection&quot;,
+    &quot;language&quot;: {
+      &quot;code&quot;: &quot;zh-CN&quot;
+    }
+  }
+}
+</code></pre>
+<h3 id="pt-87-带文件回复的账单模板">8.7 Modelos de fatura com resposta em arquivo</h3>
+<p>Modelos de fatura podem ter uma variável de mídia <code>Document</code> no <code>header</code> e a descrição ou o número da fatura no corpo. Primeiro faça o upload do arquivo da fatura e depois preencha o <code>data.id</code> da resposta em <code>document.id</code>.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;req_bill_001&quot;,
+  &quot;to_type&quot;: &quot;phone&quot;,
+  &quot;to&quot;: &quot;+16505551234&quot;,
+  &quot;type&quot;: &quot;template&quot;,
+  &quot;category&quot;: &quot;UTILITY&quot;,
+  &quot;template&quot;: {
+    &quot;code&quot;: &quot;monthly_bill&quot;,
+    &quot;language&quot;: { &quot;code&quot;: &quot;zh-CN&quot; },
+    &quot;components&quot;: [
+      {
+        &quot;type&quot;: &quot;header&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;type&quot;: &quot;document&quot;,
+            &quot;parameter_name&quot;: &quot;bill_file&quot;,
+            &quot;document&quot;: {
+              &quot;id&quot;: &quot;media_bill_2026_11&quot;,
+              &quot;filename&quot;: &quot;2026-11-bill.pdf&quot;
+            }
+          }
+        ]
+      },
+      {
+        &quot;type&quot;: &quot;body&quot;,
+        &quot;parameters&quot;: [
+          { &quot;type&quot;: &quot;text&quot;, &quot;parameter_name&quot;: &quot;bill_month&quot;, &quot;text&quot;: &quot;2026-11&quot; }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p>O texto descritivo da fatura do modelo é preenchido na variável do corpo. <code>document.filename</code> é opcional.</p>
+<h2 id="pt-9-webhook-事件回调">9. Callbacks de eventos Webhook</h2>
+<p>A plataforma de eventos aberta envia um HTTP POST para a URL configurada pelo Merchant. O Callback final ao Merchant é gerado pelo empacotador em uma estrutura de quatro camadas: o objeto raiz é fixo <code>object=phizapp_business_account</code>, seguido por <code>entry[]</code>, <code>changes[]</code> e <code>value</code>. Distinga <code>business.message.received</code> de <code>business.message.result</code> pelo <code>entry[].changes[].change_type</code> e leia os dados de negócio em <code>value</code>. <code>value.messaging_product</code> é fixo <code>phizapp</code>.</p>
+<h3 id="pt-91-回调验证与签名">9.1 Verificação e assinatura do Callback</h3>
+<p>Antes de ativar o Callback, a plataforma envia <code>hub.mode=subscribe</code>, <code>hub.verify_token</code> e <code>hub.challenge</code> em uma requisição GET. Após validar o verify token, retorne HTTP 200 ecoando o challenge no corpo da resposta.</p>
+<p>Requisições POST usam <code>X-Phiz-App-Id</code> para identificar o aplicativo, <code>X-Phiz-Delivery-Id</code> para identificar a entrega e <code>X-Phiz-Key-Version</code> para a versão da chave de assinatura. A entrada da assinatura é a concatenação da string de segundos Unix de <code>X-Phiz-Timestamp</code>, um ponto final e os bytes do corpo original da requisição. Calcule o HMAC-SHA256 com a chave de assinatura do aplicativo e compare com <code>X-Phiz-Signature-256</code>. O formato da assinatura é <code>sha256=</code> seguido de 64 dígitos hexadecimais minúsculos.</p>
+<h3 id="pt-92-用户消息公共结构">9.2 Estrutura comum das mensagens do usuário</h3>
+<p>O <code>entry[].id</code> é o número da Conta Comercial; a titularidade do aplicativo vem do cabeçalho <code>X-Phiz-App-Id</code>. A plataforma mapeia <code>messages[].from</code> e <code>contacts[].open_id</code> para a identidade pública do mesmo usuário dentro do aplicativo. Cada evento inbound da Conta Comercial contém uma mensagem. O <code>id</code> da mensagem é o ID deste envio de entrada; <code>timestamp</code> é a string de segundos Unix do fato original. <code>context.id</code> aponta para a mensagem de origem em cenários de citação e interação. Com a entrega sequencial ativada, <code>value</code> também traz <code>message_seq</code> e <code>event_id</code>.</p>
+<pre><code class="language-json">{
+  &quot;object&quot;: &quot;phizapp_business_account&quot;,
+  &quot;entry&quot;: [
+    {
+      &quot;id&quot;: &quot;BA001&quot;,
+      &quot;changes&quot;: [
+        {
+          &quot;change_type&quot;: &quot;business.message.received&quot;,
+          &quot;value&quot;: {
+            &quot;messaging_product&quot;: &quot;phizapp&quot;,
+            &quot;metadata&quot;: {
+              &quot;business_no&quot;: &quot;BA001&quot;
+            },
+            &quot;contacts&quot;: [
+              {
+                &quot;open_id&quot;: &quot;ou_customer_001&quot;
+              }
+            ],
+            &quot;messages&quot;: [
+              {
+                &quot;from&quot;: &quot;ou_customer_001&quot;,
+                &quot;id&quot;: &quot;90001&quot;,
+                &quot;timestamp&quot;: &quot;1792713600&quot;,
+                &quot;type&quot;: &quot;text&quot;,
+                &quot;text&quot;: {
+                  &quot;body&quot;: &quot;Olá&quot;
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<h3 id="pt-93-按消息类型读取-messages">9.3 Leitura de messages por tipo de mensagem</h3>
+<p>Leia cada mensagem em <code>value.messages[]</code> e escolha o campo de conteúdo conforme o <code>type</code>. Os exemplos abaixo são trechos de conteúdo de uma única mensagem; para os campos comuns, consulte 9.2.</p>
+<h4 id="pt-931-文本">9.3.1 Texto</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;text&quot;,
+  &quot;text&quot;: { &quot;body&quot;: &quot;Por favor, consulte o pedido A10001&quot; }
+}
+</code></pre>
+<p><code>text.body</code> é o texto efetivamente enviado pelo usuário. Mensagens citadas trazem também <code>context.id</code>, cujo valor é o <code>message_id</code> de Business da mensagem citada.</p>
+<h4 id="pt-932-图片">9.3.2 Imagem</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;image&quot;,
+  &quot;image&quot;: [
+    { &quot;id&quot;: &quot;media_image_001&quot; },
+    { &quot;id&quot;: &quot;media_image_002&quot; }
+  ],
+  &quot;caption&quot;: [ &quot;Comprovante de pagamento&quot; ]
+}
+</code></pre>
+<p><code>image</code> é um array de referências de recursos na ordem da mensagem original; mesmo uma imagem única usa array. <code>caption</code> é um array em nível de mensagem que mantém no máximo um texto descritivo não vazio. Dados históricos de imagem única podem vir como um objeto; o integrador deve aceitar ambos os formatos legados, objeto e array.</p>
+<h4 id="pt-933-视频">9.3.3 Vídeo</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;video&quot;,
+  &quot;video&quot;: {
+    &quot;id&quot;: &quot;media_video_001&quot;,
+    &quot;caption&quot;: &quot;Demonstração de uso&quot;
+  }
+}
+</code></pre>
+<p>O objeto de vídeo usa <code>id</code> e pode trazer <code>caption</code>. O evento não retorna URL de download.</p>
+<h4 id="pt-934-音频">9.3.4 Áudio</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;audio&quot;,
+  &quot;audio&quot;: { &quot;id&quot;: &quot;media_audio_001&quot; }
+}
+</code></pre>
+<p>O objeto de áudio usa apenas <code>id</code>. O Business normaliza o conteúdo de voz do protocolo como <code>audio</code>, sem <code>caption</code>.</p>
+<h4 id="pt-935-文档或账单文件">9.3.5 Documento ou arquivo de fatura</h4>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;document&quot;,
+  &quot;document&quot;: {
+    &quot;id&quot;: &quot;media_bill_2026_11&quot;,
+    &quot;filename&quot;: &quot;2026-11-bill.pdf&quot;,
+    &quot;caption&quot;: &quot;Fatura de novembro&quot;
+  }
+}
+</code></pre>
+<p>O objeto de documento usa <code>id</code>; <code>filename</code> e <code>caption</code> são retornados conforme existam na mensagem original. Obtenha o endereço de download pelo endpoint de mídia — o evento em si não carrega URL nem conteúdo do arquivo.</p>
+<h3 id="pt-94-按钮和列表选择事件">9.4 Eventos de botões e seleção em lista</h3>
+<p>Eventos de interação ainda pertencem a <code>business.message.received</code> e são diferenciados por <code>messages[].type</code>.</p>
+<p><strong>Resposta de botão de opção única</strong></p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;interactive&quot;,
+  &quot;interactive&quot;: {
+    &quot;type&quot;: &quot;button_reply&quot;,
+    &quot;button_reply&quot;: {
+      &quot;id&quot;: &quot;confirmed&quot;,
+      &quot;title&quot;: &quot;Confirmar recebimento&quot;
+    }
+  },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80001&quot; }
+}
+</code></pre>
+<p><strong>Resposta de seleção única em lista</strong></p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;interactive&quot;,
+  &quot;interactive&quot;: {
+    &quot;type&quot;: &quot;list_reply&quot;,
+    &quot;list_reply&quot;: {
+      &quot;id&quot;: &quot;2026-11&quot;,
+      &quot;title&quot;: &quot;Novembro de 2026&quot;
+    }
+  },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80002&quot; }
+}
+</code></pre>
+<p>Botões Submit com informações estruturadas de opções são diferenciados pela quantidade de opções. Com uma opção configurada, chega <code>button_reply</code>; com múltiplas opções e uma delas selecionada, chega <code>list_reply</code>. No Callback, <code>id</code> é o ID da opção e <code>title</code> é o título da opção. <code>list_reply.description</code> é retornado quando existe na origem. <code>context.id</code> pode ser usado para vincular à mensagem downstream original.</p>
+<p><strong>Submit direto e Submit apenas com identificador de ação</strong></p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;button&quot;,
+  &quot;button&quot;: { &quot;action_id&quot;: &quot;confirm_receipt&quot;, &quot;text&quot;: &quot;Confirmar recebimento&quot; },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80001&quot; }
+}
+</code></pre>
+<p>Quando o cliente envia sem informações estruturadas de resposta, <code>button</code> traz apenas <code>action_id</code>; havendo opções, traz também <code>selected_option_ids</code>, com no máximo um ID.</p>
+<p><strong>QuickReply de modelo</strong></p>
+<p>No novo protocolo PB, cliques em <code>QuickReply</code> de modelo são projetados como uma nova mensagem de entrada de texto comum, cujo corpo é o <code>text</code> fixo do botão do modelo. Eventos históricos podem apresentar a estrutura de ação abaixo.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;button&quot;,
+  &quot;button&quot;: {
+    &quot;payload&quot;: &quot;contact_support&quot;,
+    &quot;text&quot;: &quot;Falar com o suporte&quot;
+  },
+  &quot;context&quot;: { &quot;id&quot;: &quot;80003&quot; }
+}
+</code></pre>
+<h3 id="pt-95-下行状态事件">9.5 Eventos de status downstream</h3>
+<p>Quando <code>change_type=business.message.result</code>, leia o status em <code>value.statuses[]</code>. O exemplo abaixo mostra os campos de negócio desse <code>value</code>.</p>
+<pre><code class="language-json">{
+  &quot;metadata&quot;: { &quot;business_no&quot;: &quot;BA001&quot; },
+  &quot;statuses&quot;: [
+    {
+      &quot;id&quot;: &quot;80001&quot;,
+      &quot;recipient_id&quot;: &quot;ou_customer_001&quot;,
+      &quot;status&quot;: &quot;delivered&quot;,
+      &quot;timestamp&quot;: &quot;1792713653&quot;
+    }
+  ]
+}
+</code></pre>
+<p><code>status</code> atualmente é <code>sent</code>, <code>delivered</code>, <code>read</code> ou <code>failed</code>. <code>errors</code> retorna <code>code</code> e <code>title</code> controlados apenas em caso de falha. Cada evento de status contém um único elemento em <code>statuses</code>, cujo <code>id</code> equivale ao <code>message_id</code> retornado pelo endpoint de envio.</p>
+<p><code>recipient_id</code> é a identidade pública do destinatário no aplicativo atual.</p>
+<h3 id="pt-96-webhook-处理与重试">9.6 Tratamento e repetição de Webhooks</h3>
+<ul>
+<li>Faça a deduplicação por <code>X-Phiz-Delivery-Id</code>. Após processar um Callback comum com sucesso, retorne HTTP 200; ao receber a repetição da mesma entrega, retorne sucesso novamente.</li>
+<li>A entrega sequencial também confirma sucesso com HTTP 2xx. Merchants com entrega sequencial ativada podem ler <code>value.message_seq</code>.</li>
+<li>Correlacione os eventos de status pelo <code>message_id</code> retornado no envio. Os estágios de sucesso avançam na ordem <code>sent</code>, <code>delivered</code>, <code>read</code>. <code>failed</code> é o estado terminal de falha; diante de registros conflitantes com entrega ou leitura, confirme pela consulta de status.</li>
+</ul>
+<h2 id="pt-10-错误码">10. Códigos de erro</h2>
+<p>Relação entre status HTTP e erros de negócio da plataforma:</p>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th style="text-align: right;">HTTP</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token inválido/expirado</td>
+<td style="text-align: right;">401</td>
+<td>Renove e tente novamente uma vez</td>
+</tr>
+<tr>
+<td>AppID incompatível com o Token</td>
+<td style="text-align: right;">401/403</td>
+<td>Verifique o <code>X-Phiz-App-Id</code></td>
+</tr>
+<tr>
+<td>Tipo de destinatário não suportado</td>
+<td style="text-align: right;">400</td>
+<td>Ex.: <code>INVALID_RECIPIENT_TYPE</code>; confira o <code>to_type</code></td>
+</tr>
+<tr>
+<td>Falha de validação de parâmetros</td>
+<td style="text-align: right;">400</td>
+<td>A resposta traz campo e motivo em <code>msg</code></td>
+</tr>
+<tr>
+<td>category incompatível com o modelo</td>
+<td style="text-align: right;">400</td>
+<td>Prevalece a <code>category</code> do detalhe do modelo</td>
+</tr>
+<tr>
+<td>media_id inexistente/inválido</td>
+<td style="text-align: right;">400/404</td>
+<td>Faça o upload novamente</td>
+</tr>
+<tr>
+<td>Sessão de upload multiparte expirada</td>
+<td style="text-align: right;">409/410</td>
+<td>Crie uma nova sessão e reenvie o arquivo completo</td>
+</tr>
+<tr>
+<td>Conflito de idempotência</td>
+<td style="text-align: right;">409</td>
+<td>Repita com o corpo original. A rejeição genérica de parâmetros divergentes será confirmada nos testes de integração do Gateway</td>
+</tr>
+<tr>
+<td>Limitação de taxa</td>
+<td style="text-align: right;">429</td>
+<td>Leia <code>Retry-After</code> e aplique backoff</td>
+</tr>
+<tr>
+<td>Arquivo acima do limite</td>
+<td style="text-align: right;">413</td>
+<td>Compare com os limites de 5.1</td>
+</tr>
+<tr>
+<td>Falha de assinatura/timestamp fora da janela no Webhook</td>
+<td style="text-align: right;">401</td>
+<td>Confira as regras de assinatura em 9.1</td>
+</tr>
+</tbody>
+</table>
+<p>As respostas de erro mantêm o formato JSON (<code>code</code> diferente de 200, <code>msg</code> com erro legível).</p>
+<h2 id="pt-11-联调检查单">11. Checklist de testes de integração</h2>
+<p>Verifique na ordem; com todos os itens aprovados, o ambiente está pronto para produção:</p>
+<ol>
+<li>Obtenha o Token com <code>CLIENT_CREDENTIALS</code> e confirme <code>expires_in</code> e os scopes ativos;</li>
+<li>Envie uma mensagem de texto e registre <code>request_id</code> e <code>message_id</code>;</li>
+<li>Reenvie o mesmo <code>request_id</code> (mesmo corpo) → retorna o mesmo <code>message_id</code>; o comportamento de conflito com parâmetros divergentes deve ser confirmado nos testes de integração do Gateway;</li>
+<li>Faça o upload de uma imagem em etapa única, preencha o <code>data.id</code> da resposta em <code>image.id</code> e envie.</li>
+<li>Conclua o upload multiparte de um arquivo maior que 16 MiB, preencha o <code>data.id</code> da resposta final em <code>document.id</code> e envie.</li>
+<li>Reenvie o mesmo arquivo e confirme que a deduplicação por sha256 retorna o mesmo <code>media_id</code>;</li>
+<li>Faça GET dos metadados de mídia e confirme que a <code>url</code> permite download e expira, exigindo nova obtenção após cerca de 5 minutos;</li>
+<li>Lista de modelos paginada → detalhe → envio de mensagem de modelo (variáveis satisfazendo a declaração de <code>parameters</code> e category correspondente);</li>
+<li>Verificação GET do Webhook (eco do challenge);</li>
+<li>Assinatura POST do Webhook (hmac/timestamp/deduplicação de entregas repetidas);</li>
+<li>Receba o evento <code>business.message.received</code> e baixe a imagem inbound pelo <code>id</code> de mídia;</li>
+<li>Receba os quatro status de <code>business.message.result</code> e confira a correlação por <code>id</code> e a consolidação dos níveis de status;</li>
+<li>401 → renove o Token → nova tentativa com sucesso; refresh token inválido → volte ao <code>CLIENT_CREDENTIALS</code>.</li>
+</ol>
+<h2 id="pt-安全约定">Convenções de segurança</h2>
+<ul>
+<li>Mantenha em segurança, no lado do Merchant, o <code>app_secret</code>, a chave de assinatura do Webhook e o verify token; nunca os exponha em código de cliente, repositórios Git ou logs;</li>
+<li>Em cenários de conexão direta pelo navegador, atenção: o <code>app_secret</code> é confidencial e <strong>não é recomendado</strong> mantê-lo em frontend puro; um proxy no servidor deve obter o Token;</li>
+<li>Não registre em logs Tokens, originais de assinatura nem corpos completos de mensagens.</li>
+</ul>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('#langswitch button');
+  function set(l){
+    document.body.className='lang-'+l;
+    document.documentElement.lang=l==='zh'?'zh-CN':l;
+    try{localStorage.setItem('doc-lang',l)}catch(e){}
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+    window.scrollTo(0,0);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+  var saved='en';try{saved=localStorage.getItem('doc-lang')||'en'}catch(e){}
+  if(!['zh','en','pt'].includes(saved))saved='en';
+  set(saved);
+})();
+</script>
+</body>
+</html>
